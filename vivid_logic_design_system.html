@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vivid Logic v1.0 — Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="preconnect">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --brand:#1736F5;--brand-tint:#E0E6FF;--brand-container:#EFF4FF;--brand-hover:rgba(23,54,245,.06);
+  --bg:#F8FAFF;--surface:#EFF1FB;--surface-white:#FFFFFF;
+  --outline-v:#E8EAF4;--outline-subtle:#F0F1F8;
+  --on-surface:#1A1C21;--on-surface-v:#44474E;--typo-navy:#111827;--typo-muted:#9CA3AF;
+  --success:#16A34A;--success-bg:#DCFCE7;
+  --error:#E11D48;--error-bg:#FFE4E6;
+  --warning:#D97706;--warning-bg:#FFF7ED;--warning-text:#92400E;
+  --info:#0284C7;--info-bg:#E0F2FE;
+  --dv-indigo:#3730A3;--dv-teal:#10C8A0;--dv-orange:#F07830;--dv-yellow:#F8C020;--dv-purple:#7C3AED;--dv-magenta:#C040D8;
+  --sparkle:#F8C020;--sparkle-glow:rgba(248,192,32,.35);
+  --radius-sm:6px;--radius-md:8px;--radius-lg:12px;--radius-xl:16px;--radius-full:9999px;
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;
+}
+
+/* BASE */
+body{font-family:"Urbanist",sans-serif;background:var(--bg);color:var(--on-surface);letter-spacing:0;line-height:1.5}
+.material-symbols-outlined{font-variation-settings:"FILL" 0,"wght" 400,"GRAD" 0,"opsz" 24;vertical-align:middle;font-size:20px}
+
+/* DOC LAYOUT */
+.doc-sidebar{position:fixed;top:0;left:0;width:220px;height:100vh;background:var(--surface-white);border-right:1px solid var(--outline-v);overflow-y:auto;padding:24px 0}
+.doc-main{margin-left:220px;padding:48px 48px 80px;max-width:1100px}
+.doc-nav-title{font-size:10px;font-weight:700;color:var(--typo-muted);text-transform:uppercase;padding:12px 20px 4px;letter-spacing:.06em}
+.doc-nav-item{display:block;padding:7px 20px;font-size:13px;font-weight:500;color:var(--on-surface-v);cursor:pointer;text-decoration:none;border-left:2px solid transparent;transition:all .12s}
+.doc-nav-item:hover{color:var(--brand);background:var(--brand-container)}
+.doc-nav-item.active{color:var(--brand);font-weight:600;border-left-color:var(--brand);background:var(--brand-container)}
+
+/* SECTION */
+.ds-section{margin-bottom:72px}
+.ds-section-title{font-size:28px;font-weight:700;color:var(--typo-navy);margin-bottom:6px;padding-bottom:16px;border-bottom:1px solid var(--outline-v)}
+.ds-section-sub{font-size:14px;color:var(--on-surface-v);margin-bottom:32px;line-height:1.6}
+.ds-group-title{font-size:13px;font-weight:700;color:var(--typo-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;margin-top:32px}
+.ds-rule{font-size:12px;color:var(--on-surface-v);background:var(--surface);border-radius:6px;padding:4px 10px;display:inline-block;margin-top:8px}
+
+/* TOKEN GRID */
+.token-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:8px}
+.token-card{background:var(--surface-white);border:1px solid var(--outline-subtle);border-radius:10px;overflow:hidden}
+.token-swatch{height:56px}
+.token-info{padding:10px 12px}
+.token-name{font-size:11px;font-weight:700;color:var(--typo-navy);font-family:monospace}
+.token-value{font-size:11px;color:var(--typo-muted);margin-top:2px;font-family:monospace}
+.token-desc{font-size:11px;color:var(--on-surface-v);margin-top:4px}
+
+/* SPACING SCALE */
+.space-row{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.space-bar{background:var(--brand-container);border-radius:3px;height:20px;flex-shrink:0}
+.space-token{font-size:12px;font-weight:600;color:var(--typo-navy);font-family:monospace;min-width:80px}
+.space-px{font-size:12px;color:var(--typo-muted);min-width:40px}
+.space-use{font-size:12px;color:var(--on-surface-v)}
+
+/* RADIUS SCALE */
+.radius-grid{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;margin-bottom:8px}
+.radius-box{display:flex;flex-direction:column;align-items:center;gap:6px}
+.radius-swatch{background:var(--brand-container);border:2px solid var(--brand-tint);width:56px;height:56px}
+.radius-label{font-size:11px;font-weight:600;color:var(--typo-navy);font-family:monospace}
+.radius-val{font-size:11px;color:var(--typo-muted)}
+
+/* TYPOGRAPHY */
+.type-row{padding:16px 0;border-bottom:1px solid var(--outline-subtle);display:flex;align-items:baseline;gap:24px}
+.type-row:last-child{border-bottom:none}
+.type-meta{min-width:160px;flex-shrink:0}
+.type-name{font-size:11px;font-weight:700;color:var(--typo-muted);text-transform:uppercase;letter-spacing:.05em}
+.type-spec{font-size:11px;color:var(--typo-muted);margin-top:2px;font-family:monospace}
+.type-sample{flex:1}
+
+/* COMPONENT DEMOS */
+.component-frame{background:var(--surface-white);border:1px solid var(--outline-subtle);border-radius:12px;padding:24px;margin-bottom:16px}
+.component-spec{background:var(--surface);border-radius:8px;padding:12px 16px;font-size:12px;color:var(--on-surface-v);margin-top:12px;font-family:monospace;line-height:1.8}
+.component-label{font-size:11px;font-weight:700;color:var(--typo-muted);text-transform:uppercase;margin-bottom:16px;letter-spacing:.05em}
+.demo-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-col{display:flex;flex-direction:column;gap:8px}
+
+/* ── ACTUAL COMPONENTS ── */
+/* nav items */
+.nav-demo{display:flex;flex-direction:column;gap:2px;width:240px;background:var(--surface-white);border:1px solid var(--outline-subtle);border-radius:12px;padding:8px}
+.nav-item-d{display:flex;align-items:center;gap:12px;padding:9px 14px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:400;color:#6B7280;transition:background .12s,color .12s;margin-bottom:2px}
+.nav-item-d:hover{background:var(--surface);color:var(--on-surface)}
+.nav-item-d.active{background:var(--brand-container);color:var(--brand);font-weight:600}
+
+/* filter pills */
+.pill-d{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;height:36px;background:var(--surface-white);border:1px solid var(--outline-v);border-radius:8px;font-size:13px;font-weight:500;color:var(--on-surface-v);cursor:pointer;transition:background .12s,color .12s,border-color .12s}
+.pill-d:hover{background:var(--surface);color:var(--on-surface);border-color:transparent}
+.pill-d.active{background:var(--brand-container);border-color:rgba(23,54,245,.15);color:var(--brand);font-weight:600}
+
+/* tabs */
+.tabs-d{display:flex;border-bottom:1px solid var(--outline-v);gap:2px}
+.tab-d{padding:10px 18px;font-size:14px;font-weight:500;color:var(--typo-muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .12s,background .12s;border-radius:8px 8px 0 0}
+.tab-d:hover{color:var(--on-surface);background:var(--surface)}
+.tab-d.active{color:var(--brand);font-weight:600;border-bottom-color:var(--brand);background:transparent}
+
+/* KPI card */
+.kpi-d{background:var(--surface-white);border:1px solid var(--outline-subtle);border-radius:12px;padding:18px 20px;transition:box-shadow .15s,transform .15s;cursor:default;width:200px}
+.kpi-d:hover{box-shadow:0 4px 12px rgba(23,54,245,.07);transform:translateY(-1px)}
+.kpi-lbl{font-size:12px;font-weight:600;color:var(--typo-muted);margin-bottom:8px}
+.kpi-val{font-size:26px;font-weight:700;color:var(--typo-navy);line-height:1;font-variant-numeric:tabular-nums}
+.kpi-delta-up{font-size:12px;font-weight:500;color:var(--success);margin-top:6px;display:flex;align-items:center;gap:3px}
+.kpi-delta-down{font-size:12px;font-weight:500;color:var(--error);margin-top:6px;display:flex;align-items:center;gap:3px}
+.kpi-delta-flat{font-size:12px;font-weight:500;color:var(--on-surface-v);margin-top:6px}
+
+/* buttons */
+.btn-primary{padding:10px 20px;background:var(--brand);border:none;border-radius:8px;font-family:"Urbanist",sans-serif;font-size:14px;font-weight:600;color:#fff;cursor:pointer;transition:opacity .12s;display:inline-flex;align-items:center;gap:6px}
+.btn-primary:hover{opacity:.9}
+.btn-secondary{padding:10px 20px;background:var(--brand-container);border:none;border-radius:8px;font-family:"Urbanist",sans-serif;font-size:14px;font-weight:600;color:var(--brand);cursor:pointer;transition:background .12s;display:inline-flex;align-items:center;gap:6px}
+.btn-secondary:hover{background:var(--brand-tint)}
+.btn-ghost{padding:10px 20px;background:none;border:none;border-radius:8px;font-family:"Urbanist",sans-serif;font-size:14px;font-weight:500;color:var(--on-surface-v);cursor:pointer;transition:background .12s;display:inline-flex;align-items:center;gap:6px}
+.btn-ghost:hover{background:var(--surface)}
+.btn-danger{padding:10px 20px;background:var(--error-bg);border:none;border-radius:8px;font-family:"Urbanist",sans-serif;font-size:14px;font-weight:600;color:var(--error);cursor:pointer;transition:background .12s;display:inline-flex;align-items:center;gap:6px}
+.btn-danger:hover{background:#fecdd3}
+
+/* badges */
+.badge-d{display:inline-flex;align-items:center;font-size:10px;font-weight:700;padding:3px 9px;border-radius:9999px;text-transform:uppercase}
+.badge-success{background:var(--success-bg);color:var(--success);border:1px solid rgba(22,163,74,.2)}
+.badge-error{background:var(--error-bg);color:var(--error);border:1px solid rgba(225,29,72,.2)}
+.badge-warning{background:var(--warning-bg);color:var(--warning);border:1px solid rgba(217,119,6,.2)}
+.badge-info{background:var(--info-bg);color:var(--info);border:1px solid rgba(2,132,199,.2)}
+.badge-neutral{background:var(--surface);color:var(--on-surface-v);border:1px solid rgba(68,71,78,.12)}
+
+/* alert banners */
+.alert-d{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:8px}
+.alert-warning{background:var(--warning-bg);border:1px solid rgba(217,119,6,.2);color:var(--warning-text)}
+.alert-error{background:var(--error-bg);border:1px solid rgba(225,29,72,.2);color:var(--error)}
+.alert-success{background:var(--success-bg);border:1px solid rgba(22,163,74,.2);color:#166534}
+.alert-info{background:var(--info-bg);border:1px solid rgba(2,132,199,.2);color:#075985}
+.alert-icon{font-size:18px;flex-shrink:0}
+.alert-text{flex:1}
+.alert-action{font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;opacity:.85;transition:opacity .12s}
+.alert-action:hover{opacity:1}
+
+/* toggle */
+.toggle-d{display:flex;background:var(--surface);border-radius:8px;padding:3px;gap:2px}
+.toggle-btn-d{padding:5px 12px;border-radius:6px;border:none;background:none;font-family:"Urbanist",sans-serif;font-size:12px;font-weight:500;color:var(--on-surface-v);cursor:pointer;transition:background .12s,color .12s}
+.toggle-btn-d:hover{background:rgba(255,255,255,.6)}
+.toggle-btn-d.active{background:var(--surface-white);color:var(--brand);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.07)}
+
+/* icon containers */
+.icon-container{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.icon-brand{background:var(--brand-container)}
+.icon-brand .material-symbols-outlined{color:var(--brand);font-size:20px}
+.icon-success{background:var(--success-bg)}
+.icon-success .material-symbols-outlined{color:var(--success);font-size:20px}
+.icon-warning{background:var(--warning-bg)}
+.icon-warning .material-symbols-outlined{color:var(--warning);font-size:20px}
+.icon-error{background:var(--error-bg)}
+.icon-error .material-symbols-outlined{color:var(--error);font-size:20px}
+.icon-neutral{background:var(--surface)}
+.icon-neutral .material-symbols-outlined{color:var(--on-surface-v);font-size:20px}
+
+/* empty state */
+.empty-d{display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 24px;background:var(--surface-white);border:1px solid var(--outline-subtle);border-radius:12px}
+.empty-icon-d{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+
+/* dv palette */
+.dv-row{display:flex;gap:8px;flex-wrap:wrap}
+.dv-chip{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--surface-white);border:1px solid var(--outline-subtle);border-radius:8px}
+.dv-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.dv-name{font-size:12px;font-weight:600;color:var(--typo-navy)}
+.dv-hex{font-size:11px;color:var(--typo-muted);font-family:monospace}
+
+/* table preview */
+.table-preview{width:100%;border-collapse:collapse;font-size:13px}
+.table-preview th{font-size:11px;font-weight:700;color:var(--typo-muted);text-transform:uppercase;padding:12px 16px;text-align:left;border-bottom:1px solid var(--outline-v);background:var(--outline-subtle);letter-spacing:.04em}
+.table-preview td{padding:14px 16px;border-bottom:1px solid var(--outline-subtle);color:var(--on-surface)}
+.table-preview tbody tr:last-child td{border-bottom:none}
+.table-preview tbody tr:hover{background:var(--surface)}
+
+/* sparkle demo */
+.sparkle-demo{width:48px;height:48px;border-radius:14px;background:var(--brand-container);display:flex;align-items:center;justify-content:center;cursor:default}
+.sparkle-demo .material-symbols-outlined{font-size:24px;color:var(--sparkle);transition:transform .2s ease,filter .2s ease;font-variation-settings:"FILL" 1,"wght" 400,"GRAD" 0,"opsz" 24}
+.sparkle-demo:hover .material-symbols-outlined{transform:scale(1.18) rotate(12deg);filter:drop-shadow(0 0 7px var(--sparkle-glow))}
+
+/* code block */
+.code{font-family:monospace;font-size:12px;background:var(--surface);border-radius:8px;padding:12px 16px;color:var(--on-surface);line-height:1.7;overflow-x:auto;white-space:pre}
+.code .tok-var{color:var(--brand)}
+.code .tok-val{color:var(--success)}
+.code .tok-cmt{color:var(--typo-muted)}
+
+/* TEXT FIELDS */
+.field-wrap{display:flex;flex-direction:column;gap:5px;width:100%}
+.field-label{font-size:12px;font-weight:600;color:var(--on-surface-v)}
+.field-label span.required{color:var(--error);margin-left:2px}
+.field-input-wrap{position:relative;display:flex;align-items:center}
+.field-input{width:100%;padding:10px 12px;border:1px solid var(--outline-v);border-radius:8px;font-family:"Urbanist",sans-serif;font-size:14px;font-weight:400;color:var(--on-surface);background:var(--surface-white);outline:none;transition:border-color .15s,box-shadow .15s;line-height:1.4}
+.field-input::placeholder{color:var(--typo-muted);font-weight:400}
+.field-input:hover:not(:focus):not(:disabled):not(.error){border-color:var(--on-surface-v)}
+.field-input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(23,54,245,.1)}
+.field-input.filled:not(:focus){border-color:var(--outline-v);background:var(--surface-white)}
+.field-input.error{border-color:var(--error);background:var(--surface-white)}
+.field-input.error:focus{border-color:var(--error);box-shadow:0 0 0 3px rgba(225,29,72,.1)}
+.field-input:disabled{background:var(--surface);color:var(--typo-muted);cursor:not-allowed;border-color:var(--outline-subtle)}
+.field-hint{font-size:11px;color:var(--typo-muted);margin-top:1px}
+.field-error-msg{font-size:11px;color:var(--error);margin-top:1px;display:flex;align-items:center;gap:3px}
+.field-success-msg{font-size:11px;color:var(--success);margin-top:1px;display:flex;align-items:center;gap:3px}
+.field-icon-left{position:absolute;left:10px;color:var(--typo-muted);pointer-events:none;font-size:16px}
+.field-icon-right{position:absolute;right:10px;color:var(--typo-muted);cursor:pointer;font-size:16px;transition:color .12s}
+.field-icon-right:hover{color:var(--on-surface)}
+.field-input.has-left-icon{padding-left:36px}
+.field-input.has-right-icon{padding-right:36px}
+/* textarea */
+.field-textarea{width:100%;padding:10px 12px;border:1px solid var(--outline-v);border-radius:8px;font-family:"Urbanist",sans-serif;font-size:14px;color:var(--on-surface);background:var(--surface-white);outline:none;transition:border-color .15s,box-shadow .15s;resize:vertical;min-height:80px;line-height:1.5}
+.field-textarea::placeholder{color:var(--typo-muted)}
+.field-textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(23,54,245,.1)}
+/* select */
+.field-select{width:100%;padding:10px 36px 10px 12px;border:1px solid var(--outline-v);border-radius:8px;font-family:"Urbanist",sans-serif;font-size:14px;color:var(--on-surface);background:var(--surface-white);outline:none;appearance:none;cursor:pointer;transition:border-color .15s,box-shadow .15s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 16 16' fill='none' stroke='%239CA3AF' stroke-width='2'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.field-select:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(23,54,245,.1)}
+.field-select:disabled{background-color:var(--surface);color:var(--typo-muted);cursor:not-allowed}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--outline-v);border-radius:3px}
+
+/* FILTER BAR */
+.fb-bar{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;padding-bottom:4px;overflow-x:auto;width:100%}
+.fb-bar::-webkit-scrollbar{display:none}
+.fb-label{font-size:12px;font-weight:500;color:var(--typo-muted)}
+.fb-pill-group{display:inline-flex;flex-shrink:0;position:relative;z-index:10}
+.fb-pill-group .fb-pill:first-child{border-radius:8px 0 0 8px;border-right:none}
+.fb-pill-group .fb-pill:last-child{border-radius:0 8px 8px 0;border-left:1px solid var(--outline-subtle)}
+/* both pills highlight together when either is active */
+.fb-pill-group:has(.fb-pill.active) .fb-pill{background:var(--brand-container);border-color:rgba(23,54,245,.15);color:var(--brand);font-weight:600}
+.fb-pill-group:has(.fb-pill.active) .fb-pill:first-child{border-right:none}
+.fb-pill-group:has(.fb-pill.active) .fb-pill:last-child{border-left-color:rgba(23,54,245,.1)}
+.fb-pill-group:has(.fb-pill.active) .fb-pill .material-symbols-outlined{color:var(--brand)}
+.fb-pill{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;height:36px;background:var(--surface-white);border:1px solid var(--outline-v);border-radius:8px;font-size:13px;font-weight:500;color:var(--on-surface-v);cursor:pointer;transition:background .12s,color .12s,border-color .12s;white-space:nowrap;user-select:none;flex-shrink:0}
+.fb-pill:hover{background:var(--surface);border-color:transparent}
+.fb-pill.active{background:var(--brand-container);border-color:rgba(23,54,245,.15);color:var(--brand);font-weight:600}
+.fb-clear-btn{display:flex;align-items:center;gap:4px;padding:6px 10px;background:none;border:none;font-family:"Urbanist",sans-serif;font-size:12px;font-weight:500;color:var(--error);cursor:pointer;border-radius:8px;margin-left:auto;transition:background .12s}
+.fb-clear-btn:hover{background:var(--error-bg)}
+.fb-dd-wrap{position:relative;display:inline-flex;align-items:center}
+.fb-pill-wrap{position:relative;flex-shrink:0;z-index:10}
+.fb-dropdown{position:absolute;top:calc(100% + 6px);left:0;background:var(--surface-white);border:1px solid var(--outline-v);border-radius:12px;box-shadow:0 8px 24px rgba(17,24,39,.1);z-index:300;display:none;overflow:hidden;min-width:200px}
+.fb-dropdown.open{display:block}
+.fb-dd-section-title{font-size:10px;font-weight:700;color:var(--typo-muted);text-transform:uppercase;padding:10px 14px 6px;letter-spacing:.05em}
+.fb-dd-radio{display:flex;align-items:center;gap:10px;padding:9px 14px;cursor:pointer;font-size:13px;font-weight:500;color:var(--on-surface-v);transition:background .1s}
+.fb-dd-radio:hover{background:var(--surface)}
+.fb-dd-radio-active{color:var(--brand);background:var(--brand-container)}
+.fb-radio{width:15px;height:15px;border:1.5px solid var(--outline-v);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.fb-dd-radio-active .fb-radio{border-color:var(--brand)}
+.fb-dd-radio-active .fb-radio::after{content:"";width:7px;height:7px;background:var(--brand);border-radius:50%}
+.fb-year-nav{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 6px;border-bottom:1px solid var(--outline-subtle)}
+.fb-year-btn{width:26px;height:26px;border:none;background:transparent;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--typo-muted);transition:background .12s}
+.fb-year-btn:hover{background:var(--surface);color:var(--on-surface)}
+.fb-year-lbl{font-size:13px;font-weight:700;color:var(--typo-navy)}
+.fb-month-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:8px}
+.fb-cell{padding:8px 4px;text-align:center;font-size:13px;font-weight:500;color:var(--on-surface-v);border-radius:6px;cursor:pointer;transition:background .1s}
+.fb-cell:hover{background:var(--surface)}
+.fb-cell.sel{background:var(--brand);color:#fff;font-weight:600}
+.fb-cell.disabled{color:var(--outline-v);pointer-events:none}
+.fb-q-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}
+.fb-h-grid{display:flex;flex-direction:column;gap:8px;padding:10px}
+.fb-q-cell{padding:12px;text-align:center;border-radius:8px;cursor:pointer;border:1px solid var(--outline-v);transition:all .12s}
+.fb-q-cell:hover{background:var(--surface)}
+.fb-q-cell.sel{background:var(--brand-container);border-color:rgba(23,54,245,.2);color:var(--brand);font-weight:600}
+.fb-q-title{font-size:13px;font-weight:600}
+.fb-q-sub{font-size:11px;color:var(--typo-muted);margin-top:2px}
+.fb-q-cell.sel .fb-q-sub{color:rgba(23,54,245,.5)}
+.fb-yr-nav{display:flex;align-items:center;justify-content:space-between;padding:14px}
+.fb-yr-val{font-size:20px;font-weight:700;color:var(--typo-navy)}
+.fb-date-inp{flex:1;padding:9px 10px;border:1px solid var(--outline-v);border-radius:8px;font-family:"Urbanist",sans-serif;font-size:13px;color:var(--on-surface);outline:none;min-width:0}
+.fb-date-inp:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(23,54,245,.1)}
+.fb-apply-btn{width:100%;padding:11px;background:var(--brand);border:none;border-radius:8px;font-family:"Urbanist",sans-serif;font-size:13px;font-weight:600;color:#fff;cursor:pointer;transition:opacity .12s;margin-top:4px}
+.fb-apply-btn:hover{opacity:.9}
+.fb-dd-row{display:flex;align-items:center;gap:8px;padding:9px 14px;cursor:pointer;font-size:13px;font-weight:500;color:var(--on-surface-v);transition:background .1s}
+.fb-dd-row:hover{background:var(--surface)}
+.fb-dd-row-active{color:var(--brand)}
+.fb-check{width:15px;height:15px;border:1.5px solid var(--outline-v);border-radius:4px;flex-shrink:0;position:relative;display:flex;align-items:center;justify-content:center}
+.fb-check.on{background:var(--brand);border-color:var(--brand)}
+.fb-check.on::after{content:"";width:4px;height:7px;border:2px solid #fff;border-top:none;border-left:none;transform:rotate(40deg);margin-top:-1px}
+.fb-dd-footer{padding:8px 14px;border-top:1px solid var(--outline-subtle);display:flex;justify-content:flex-end;gap:6px}
+.fb-btn-ghost{padding:6px 12px;background:none;border:1px solid var(--outline-v);border-radius:6px;font-family:"Urbanist",sans-serif;font-size:12px;font-weight:500;color:var(--on-surface-v);cursor:pointer}
+.fb-btn-primary{padding:6px 14px;background:var(--brand);border:none;border-radius:6px;font-family:"Urbanist",sans-serif;font-size:12px;font-weight:600;color:#fff;cursor:pointer}
+/* FILTER DRAWER */
+.fd-overlay{position:fixed;inset:0;background:rgba(17,24,39,.25);z-index:400;display:none}
+.fd-overlay.open{display:block}
+.fd-drawer{position:fixed;top:0;right:0;width:320px;height:100vh;background:var(--surface-white);border-left:1px solid var(--outline-subtle);z-index:401;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;overflow:hidden}
+.fd-drawer.open{transform:translateX(0)}
+.fd-header{padding:16px 20px;border-bottom:1px solid var(--outline-subtle);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.fd-title{font-size:15px;font-weight:600;color:var(--typo-navy)}
+.fd-close{width:28px;height:28px;border-radius:6px;border:none;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--on-surface-v);transition:background .12s}
+.fd-close:hover{background:var(--surface)}
+.fd-body{flex:1;overflow-y:auto}
+.fd-section{padding:14px 20px;border-bottom:1px solid var(--outline-subtle)}
+.fd-section-title{font-size:10px;font-weight:700;color:var(--typo-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.fd-row{display:flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer;font-size:13px;font-weight:500;color:var(--on-surface-v)}
+.fd-row:hover{color:var(--on-surface)}
+.fd-row.select-all{font-weight:600;color:var(--on-surface);padding-bottom:10px;border-bottom:1px solid var(--outline-subtle);margin-bottom:2px}
+.fd-row.child{padding-left:24px}
+.fd-row.group-row{font-weight:600;color:var(--on-surface)}
+.fd-chk{width:15px;height:15px;border:1.5px solid var(--outline-v);border-radius:4px;flex-shrink:0;position:relative;transition:all .12s;display:flex;align-items:center;justify-content:center}
+.fd-chk.on{background:var(--brand);border-color:var(--brand)}
+.fd-chk.on::after{content:"";width:4px;height:7px;border:2px solid #fff;border-top:none;border-left:none;transform:rotate(40deg);margin-top:-1px}
+.fd-chk.partial{background:var(--brand-tint);border-color:var(--brand)}
+.fd-chk.partial::after{content:"";width:7px;height:2px;background:var(--brand);border-radius:1px}
+.fd-group-toggle{font-size:14px;color:var(--typo-muted);margin-left:auto;transition:transform .15s;user-select:none}
+.fd-group-toggle.open{transform:rotate(180deg)}
+.fd-children{overflow:hidden;transition:max-height .2s ease;max-height:0}
+.fd-children.open{max-height:300px}
+.fd-footer{padding:14px 20px;border-top:1px solid var(--outline-subtle);display:flex;gap:8px;flex-shrink:0;background:var(--surface-white)}
+.fd-reset-btn{padding:10px 16px;background:none;border:1px solid var(--outline-v);border-radius:8px;font-family:"Urbanist",sans-serif;font-size:13px;font-weight:500;color:var(--on-surface-v);cursor:pointer;transition:background .12s}
+.fd-reset-btn:hover{background:var(--surface)}
+.fd-apply-btn{flex:1;padding:10px;background:var(--brand);border:none;border-radius:8px;font-family:"Urbanist",sans-serif;font-size:13px;font-weight:600;color:#fff;cursor:pointer}
+.fd-apply-btn:hover{opacity:.9}
+</style>
+</head>
+<body>
+
+<!-- DOC SIDEBAR NAV -->
+<nav class="doc-sidebar">
+  <div style="padding:20px 20px 16px;border-bottom:1px solid var(--outline-v);margin-bottom:8px">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span class="material-symbols-outlined" style="color:var(--sparkle);font-size:20px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24">auto_awesome</span>
+      <div>
+        <div style="font-size:14px;font-weight:700;color:var(--typo-navy)">Vivid Logic</div>
+        <div style="font-size:11px;color:var(--typo-muted)">Design System v1.0</div>
+      </div>
+    </div>
+  </div>
+  <div class="doc-nav-title">Foundations</div>
+  <div class="doc-nav-item active" onclick="scrollToSection('tokens')">Design Tokens</div>
+  <div class="doc-nav-item" onclick="scrollToSection('spacing')">Spacing Scale</div>
+  <div class="doc-nav-item" onclick="scrollToSection('radius')">Border Radius</div>
+  <div class="doc-nav-item" onclick="scrollToSection('typography')">Typography</div>
+  <div class="doc-nav-item" onclick="scrollToSection('color-layers')">Color Layers</div>
+  <div class="doc-nav-title">Components</div>
+  <div class="doc-nav-item" onclick="scrollToSection('buttons')">Buttons</div>
+  <div class="doc-nav-item" onclick="scrollToSection('pills')">Filter Pills</div>
+  <div class="doc-nav-item" onclick="scrollToSection('tabs')">Tabs</div>
+  <div class="doc-nav-item" onclick="scrollToSection('nav')">Sidebar Nav</div>
+  <div class="doc-nav-item" onclick="scrollToSection('kpi')">KPI Cards</div>
+  <div class="doc-nav-item" onclick="scrollToSection('badges')">Badges</div>
+  <div class="doc-nav-item" onclick="scrollToSection('alerts')">Alert Banners</div>
+  <div class="doc-nav-item" onclick="scrollToSection('textfields')">Text Fields</div>
+  <div class="doc-nav-item" onclick="scrollToSection('toggles')">Toggles</div>
+  <div class="doc-nav-item" onclick="scrollToSection('icons')">Icon Containers</div>
+  <div class="doc-nav-item" onclick="scrollToSection('table')">Table</div>
+  <div class="doc-nav-item" onclick="scrollToSection('empty')">Empty States</div>
+  <div class="doc-nav-item" onclick="scrollToSection('dataviz')">Dataviz Palette</div>
+  <div class="doc-nav-item" onclick="scrollToSection('sparkle')">Sparkle</div>
+  <div class="doc-nav-title">Filters</div>
+  <div class="doc-nav-item" onclick="scrollToSection('filter-bar')">Filter Bar</div>
+  <div class="doc-nav-item" onclick="scrollToSection('filter-drawer')">Filter Drawer</div>
+</nav>
+
+<main class="doc-main">
+
+  <!-- INTRO -->
+  <div style="margin-bottom:56px">
+    <div style="font-size:36px;font-weight:700;color:var(--typo-navy);margin-bottom:6px">Vivid Logic v1.0</div>
+    <div style="font-size:16px;color:var(--on-surface-v);line-height:1.6;max-width:600px">Design system for Genie Intelligence — the F&amp;B analytics dashboard for operators. Built on Urbanist, a strict 8px spacing grid, and three non-crossing color layers: brand, semantic, and dataviz.</div>
+  </div>
+
+  <!-- TOKENS -->
+  <div class="ds-section" id="tokens">
+    <div class="ds-section-title">Design Tokens</div>
+    <div class="ds-section-sub">All values live in CSS custom properties on <code>:root</code>. Never use hardcoded hex values outside this token set.</div>
+
+    <div class="ds-group-title">Brand</div>
+    <div class="token-grid">
+      <div class="token-card"><div class="token-swatch" style="background:#1736F5"></div><div class="token-info"><div class="token-name">--brand</div><div class="token-value">#1736F5</div><div class="token-desc">Primary CTAs, active states</div></div></div>
+      <div class="token-card"><div class="token-swatch" style="background:#E0E6FF"></div><div class="token-info"><div class="token-name">--brand-tint</div><div class="token-value">#E0E6FF</div><div class="token-desc">Subtle brand fills</div></div></div>
+      <div class="token-card"><div class="token-swatch" style="background:#EFF4FF"></div><div class="token-info"><div class="token-name">--brand-container</div><div class="token-value">#EFF4FF</div><div class="token-desc">Active nav, active pills, secondary btn</div></div></div>
+    </div>
+
+    <div class="ds-group-title">Surfaces</div>
+    <div class="token-grid">
+      <div class="token-card"><div class="token-swatch" style="background:#F8FAFF"></div><div class="token-info"><div class="token-name">--bg</div><div class="token-value">#F8FAFF</div><div class="token-desc">Page background</div></div></div>
+      <div class="token-card"><div class="token-swatch" style="background:#EFF1FB"></div><div class="token-info"><div class="token-name">--surface</div><div class="token-value">#EFF1FB</div><div class="token-desc">Hover fills, toggle tracks, section bg</div></div></div>
+      <div class="token-card"><div class="token-swatch" style="background:#FFFFFF;border:1px solid #F0F1F8"></div><div class="token-info"><div class="token-name">--surface-white</div><div class="token-value">#FFFFFF</div><div class="token-desc">Cards, panels, sidebar</div></div></div>
+    </div>
+
+    <div class="ds-group-title">Outlines</div>
+    <div class="token-grid">
+      <div class="token-card"><div class="token-swatch" style="background:#E8EAF4"></div><div class="token-info"><div class="token-name">--outline-v</div><div class="token-value">#E8EAF4</div><div class="token-desc">Visible borders — cards, dividers</div></div></div>
+      <div class="token-card"><div class="token-swatch" style="background:#F0F1F8"></div><div class="token-info"><div class="token-name">--outline-subtle</div><div class="token-value">#F0F1F8</div><div class="token-desc">Barely-there borders — table rows</div></div></div>
+    </div>
+
+    <div class="ds-group-title">Typography</div>
+    <div class="token-grid">
+      <div class="token-card"><div class="token-swatch" style="background:#111827"></div><div class="token-info"><div class="token-name">--typo-navy</div><div class="token-value">#111827</div><div class="token-desc">Page titles, values, headings</div></div></div>
+      <div class="token-card"><div class="token-swatch" style="background:#1A1C21"></div><div class="token-info"><div class="token-name">--on-surface</div><div class="token-value">#1A1C21</div><div class="token-desc">Body text</div></div></div>
+      <div class="token-card"><div class="token-swatch" style="background:#44474E"></div><div class="token-info"><div class="token-name">--on-surface-v</div><div class="token-value">#44474E</div><div class="token-desc">Secondary text, table cells</div></div></div>
+      <div class="token-card"><div class="token-swatch" style="background:#9CA3AF"></div><div class="token-info"><div class="token-name">--typo-muted</div><div class="token-value">#9CA3AF</div><div class="token-desc">Labels, placeholders, captions</div></div></div>
+    </div>
+
+    <div class="ds-group-title">Semantic</div>
+    <div class="ds-rule">Rule: semantic colors only for meaning (success/warning/error/info). Never for decorative use.</div>
+    <div class="token-grid" style="margin-top:12px">
+      <div class="token-card"><div class="token-swatch" style="background:#DCFCE7"></div><div class="token-info"><div class="token-name">--success-bg</div><div class="token-value">#DCFCE7</div><div class="token-desc">Success surface</div></div></div>
+      <div class="token-card"><div class="token-swatch" style="background:#16A34A"></div><div class="token-info"><div class="token-name">--success</div><div class="token-value">#16A34A</div><div class="token-desc">Success text / icon</div></div></div>
+      <div class="token-card"><div class="token-swatch" style="background:#FFE4E6"></div><div class="token-info"><div class="token-name">--error-bg</div><div class="token-value">#FFE4E6</div><div class="token-desc">Error surface</div></div></div>
+      <div class="token-card"><div class="token-swatch" style="background:#E11D48"></div><div class="token-info"><div class="token-name">--error</div><div class="token-value">#E11D48</div><div class="token-desc">Error text / icon</div></div></div>
+      <div class="token-card"><div class="token-swatch" style="background:#FFF7ED"></div><div class="token-info"><div class="token-name">--warning-bg</div><div class="token-value">#FFF7ED</div><div class="token-desc">Warning surface</div></div></div>
+      <div class="token-card"><div class="token-swatch" style="background:#D97706"></div><div class="token-info"><div class="token-name">--warning</div><div class="token-value">#D97706</div><div class="token-desc">Warning icon</div></div></div>
+      <div class="token-card"><div class="token-swatch" style="background:#92400E"></div><div class="token-info"><div class="token-name">--warning-text</div><div class="token-value">#92400E</div><div class="token-desc">Warning body text + CTA</div></div></div>
+      <div class="token-card"><div class="token-swatch" style="background:#E0F2FE"></div><div class="token-info"><div class="token-name">--info-bg</div><div class="token-value">#E0F2FE</div><div class="token-desc">Info surface</div></div></div>
+      <div class="token-card"><div class="token-swatch" style="background:#0284C7"></div><div class="token-info"><div class="token-name">--info</div><div class="token-value">#0284C7</div><div class="token-desc">Info text / icon</div></div></div>
+    </div>
+
+    <div class="ds-group-title">Sparkle Accent</div>
+    <div class="token-grid">
+      <div class="token-card"><div class="token-swatch" style="background:#F8C020"></div><div class="token-info"><div class="token-name">--sparkle</div><div class="token-value">#F8C020</div><div class="token-desc">Genie logo icon only</div></div></div>
+      <div class="token-card"><div class="token-swatch" style="background:rgba(248,192,32,.35)"></div><div class="token-info"><div class="token-name">--sparkle-glow</div><div class="token-value">rgba(248,192,32,.35)</div><div class="token-desc">Hover glow on sparkle</div></div></div>
+    </div>
+  </div>
+
+  <!-- SPACING -->
+  <div class="ds-section" id="spacing">
+    <div class="ds-section-title">Spacing Scale</div>
+    <div class="ds-section-sub">8px base grid. All spacing uses multiples of 4px. Use tokens — never arbitrary values.</div>
+    <div style="margin-top:8px">
+      <div class="space-row"><div class="space-bar" style="width:4px"></div><div class="space-token">--space-1</div><div class="space-px">4px</div><div class="space-use">Icon gaps, tight inline spacing</div></div>
+      <div class="space-row"><div class="space-bar" style="width:8px"></div><div class="space-token">--space-2</div><div class="space-px">8px</div><div class="space-use">Gap between chips, small gutters</div></div>
+      <div class="space-row"><div class="space-bar" style="width:12px"></div><div class="space-token">--space-3</div><div class="space-px">12px</div><div class="space-use">Inline padding in small components</div></div>
+      <div class="space-row"><div class="space-bar" style="width:16px"></div><div class="space-token">--space-4</div><div class="space-px">16px</div><div class="space-use">Card padding, section gaps</div></div>
+      <div class="space-row"><div class="space-bar" style="width:20px"></div><div class="space-token">--space-5</div><div class="space-px">20px</div><div class="space-use">Card padding (default), component internal</div></div>
+      <div class="space-row"><div class="space-bar" style="width:24px"></div><div class="space-token">--space-6</div><div class="space-px">24px</div><div class="space-use">Between filter bar and content, drawer padding</div></div>
+      <div class="space-row"><div class="space-bar" style="width:32px"></div><div class="space-token">--space-8</div><div class="space-px">32px</div><div class="space-use">Content area horizontal padding</div></div>
+      <div class="space-row"><div class="space-bar" style="width:40px"></div><div class="space-token">--space-10</div><div class="space-px">40px</div><div class="space-use">Section gaps, empty state padding</div></div>
+      <div class="space-row"><div class="space-bar" style="width:48px"></div><div class="space-token">--space-12</div><div class="space-px">48px</div><div class="space-use">Page bottom padding, between major sections</div></div>
+    </div>
+    <div class="ds-rule" style="margin-top:16px">Nav items: margin-bottom:2px — ensures active + hover states never visually bleed together</div>
+  </div>
+
+  <!-- RADIUS -->
+  <div class="ds-section" id="radius">
+    <div class="ds-section-title">Border Radius</div>
+    <div class="ds-section-sub">Consistent rounding creates visual hierarchy. Larger containers get larger radius.</div>
+    <div class="radius-grid">
+      <div class="radius-box"><div class="radius-swatch" style="border-radius:6px"></div><div class="radius-label">--radius-sm</div><div class="radius-val">6px</div><div class="radius-val" style="color:var(--on-surface-v)">Buttons, inputs</div></div>
+      <div class="radius-box"><div class="radius-swatch" style="border-radius:8px"></div><div class="radius-label">--radius-md</div><div class="radius-val">8px</div><div class="radius-val" style="color:var(--on-surface-v)">Pills, badges, nav</div></div>
+      <div class="radius-box"><div class="radius-swatch" style="border-radius:12px"></div><div class="radius-label">--radius-lg</div><div class="radius-val">12px</div><div class="radius-val" style="color:var(--on-surface-v)">Cards, panels</div></div>
+      <div class="radius-box"><div class="radius-swatch" style="border-radius:16px"></div><div class="radius-label">--radius-xl</div><div class="radius-val">16px</div><div class="radius-val" style="color:var(--on-surface-v)">Drawers, modals</div></div>
+      <div class="radius-box"><div class="radius-swatch" style="border-radius:9999px"></div><div class="radius-label">--radius-full</div><div class="radius-val">9999px</div><div class="radius-val" style="color:var(--on-surface-v)">Status badges, avatars</div></div>
+    </div>
+  </div>
+
+  <!-- TYPOGRAPHY -->
+  <div class="ds-section" id="typography">
+    <div class="ds-section-title">Typography</div>
+    <div class="ds-section-sub">Font: <strong>Urbanist</strong>. Letter-spacing: <strong>0</strong> throughout. Sentence case everywhere.</div>
+    <div style="background:var(--surface-white);border:1px solid var(--outline-subtle);border-radius:12px;overflow:hidden">
+      <div class="type-row" style="padding:16px 20px">
+        <div class="type-meta"><div class="type-name">Page title</div><div class="type-spec">24px / 700 / #111827</div></div>
+        <div class="type-sample" style="font-size:24px;font-weight:700;color:var(--typo-navy)">Menu Performance</div>
+      </div>
+      <div class="type-row" style="padding:16px 20px">
+        <div class="type-meta"><div class="type-name">Section title</div><div class="type-spec">16px / 600 / #111827</div></div>
+        <div class="type-sample" style="font-size:16px;font-weight:600;color:var(--typo-navy)">Item performance</div>
+      </div>
+      <div class="type-row" style="padding:16px 20px">
+        <div class="type-meta"><div class="type-name">KPI value</div><div class="type-spec">26px / 700 / #111827</div></div>
+        <div class="type-sample" style="font-size:26px;font-weight:700;color:var(--typo-navy);font-variant-numeric:tabular-nums">RM 42,100</div>
+      </div>
+      <div class="type-row" style="padding:16px 20px">
+        <div class="type-meta"><div class="type-name">Body / table</div><div class="type-spec">13px / 400 / #44474E</div></div>
+        <div class="type-sample" style="font-size:13px;color:var(--on-surface-v)">Nasi Lemak Ayam — the top-selling item this month across all channels</div>
+      </div>
+      <div class="type-row" style="padding:16px 20px">
+        <div class="type-meta"><div class="type-name">Label / caption</div><div class="type-spec">12px / 600 / #9CA3AF</div></div>
+        <div class="type-sample" style="font-size:12px;font-weight:600;color:var(--typo-muted)">Net sales</div>
+      </div>
+      <div class="type-row" style="padding:16px 20px">
+        <div class="type-meta"><div class="type-name">Eyebrow</div><div class="type-spec">11px / 700 / #9CA3AF / uppercase</div></div>
+        <div class="type-sample" style="font-size:11px;font-weight:700;color:var(--typo-muted);text-transform:uppercase;letter-spacing:.05em">Outlets</div>
+      </div>
+      <div class="type-row" style="padding:16px 20px;border-bottom:none">
+        <div class="type-meta"><div class="type-name">Delta / trend</div><div class="type-spec">12px / 500 / semantic color</div></div>
+        <div class="type-sample" style="display:flex;gap:12px;align-items:center">
+          <span style="font-size:12px;font-weight:500;color:var(--success);display:flex;align-items:center;gap:3px"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12V4M4 8l4-4 4 4"/></svg>+12.4%</span>
+          <span style="font-size:12px;font-weight:500;color:var(--error);display:flex;align-items:center;gap:3px"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4v8M4 8l4 4 4-4"/></svg>-3.2%</span>
+          <span style="font-size:12px;font-weight:500;color:var(--on-surface-v)">No change</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLOR LAYERS -->
+  <div class="ds-section" id="color-layers">
+    <div class="ds-section-title">Color Layers</div>
+    <div class="ds-section-sub">Three layers that must never cross. Mixing layers creates visual noise and breaks meaning.</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+      <div style="background:var(--surface-white);border:1px solid var(--outline-subtle);border-radius:12px;padding:20px">
+        <div style="font-size:13px;font-weight:700;color:var(--brand);margin-bottom:8px">① Brand layer</div>
+        <div style="font-size:12px;color:var(--on-surface-v);line-height:1.7">Use only for identity:<br>• Sidebar nav<br>• Primary CTA buttons<br>• Active filter pills<br>• Focus rings<br><br><span style="color:var(--error);font-weight:600">Never for:</span> charts, alerts</div>
+      </div>
+      <div style="background:var(--surface-white);border:1px solid var(--outline-subtle);border-radius:12px;padding:20px">
+        <div style="font-size:13px;font-weight:700;color:var(--warning);margin-bottom:8px">② Semantic layer</div>
+        <div style="font-size:12px;color:var(--on-surface-v);line-height:1.7">Use only for meaning:<br>• Success states<br>• Error states<br>• Warning banners<br>• Info callouts<br><br><span style="color:var(--error);font-weight:600">Never for:</span> charts, branding</div>
+      </div>
+      <div style="background:var(--surface-white);border:1px solid var(--outline-subtle);border-radius:12px;padding:20px">
+        <div style="font-size:13px;font-weight:700;color:var(--dv-indigo);margin-bottom:8px">③ Dataviz layer</div>
+        <div style="font-size:12px;color:var(--on-surface-v);line-height:1.7">Use only for charts:<br>• Cycles: Indigo→Teal→Orange→Yellow→Purple→Magenta<br>• Always sequential<br><br><span style="color:var(--error);font-weight:600">Never for:</span> UI elements, alerts</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUTTONS -->
+  <div class="ds-section" id="buttons">
+    <div class="ds-section-title">Buttons</div>
+    <div class="ds-section-sub">Four variants. Primary uses solid brand fill only — never for secondary actions.</div>
+    <div class="component-frame">
+      <div class="component-label">Variants</div>
+      <div class="demo-row">
+        <button class="btn-primary"><span class="material-symbols-outlined ms-sm">download</span>Primary</button>
+        <button class="btn-secondary">Secondary</button>
+        <button class="btn-ghost">Ghost</button>
+        <button class="btn-danger">Delete</button>
+      </div>
+    </div>
+    <div class="component-spec">/* Primary — brand fill, white text */
+background: var(--brand)  border: none  border-radius: 8px
+padding: 10px 20px  font: 14px/600  color: #fff
+hover: opacity .9
+
+/* Secondary — brand container fill */
+background: var(--brand-container)  color: var(--brand)
+hover: background var(--brand-tint)
+
+/* Ghost — no background */
+background: none  color: var(--on-surface-v)
+hover: background var(--surface)
+
+/* Danger — error surface */
+background: var(--error-bg)  color: var(--error)
+hover: background #fecdd3</div>
+  </div>
+
+  <!-- FILTER PILLS -->
+  <div class="ds-section" id="pills">
+    <div class="ds-section-title">Filter Pills</div>
+    <div class="ds-section-sub">Used in the filter bar. Three states: default, hover (fill only — no stroke change), active (brand container).</div>
+    <div class="component-frame">
+      <div class="demo-row">
+        <div class="pill-d">All outlets <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" style="width:10px;height:10px;margin-left:2px"><path d="M4 6l4 4 4-4"/></svg></div>
+        <div class="pill-d" style="background:var(--surface);border-color:transparent;color:var(--on-surface)">Hover state</div>
+        <div class="pill-d active">May 2026 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" style="width:10px;height:10px;margin-left:2px"><path d="M4 6l4 4 4-4"/></svg></div>
+      </div>
+    </div>
+    <div class="component-spec">/* Default */
+background: var(--surface-white)  border: 1px solid var(--outline-v)
+height: 36px  padding: 6px 12px  border-radius: 8px  font: 13px/500
+
+/* Hover — fill only, stroke disappears */
+background: var(--surface)  border-color: transparent
+
+/* Active / filtered */
+background: var(--brand-container)  border-color: rgba(23,54,245,.15)
+color: var(--brand)  font-weight: 600</div>
+  </div>
+
+  <!-- TABS -->
+  <div class="ds-section" id="tabs">
+    <div class="ds-section-title">Tabs</div>
+    <div class="ds-section-sub">Underline-style tabs. 2px active indicator. Hover adds surface fill to the tab area, not just a color shift.</div>
+    <div class="component-frame">
+      <div class="tabs-d">
+        <div class="tab-d active">Items</div>
+        <div class="tab-d">Categories</div>
+      </div>
+    </div>
+    <div class="component-spec">/* Tab */
+padding: 10px 18px  border-radius: 8px 8px 0 0
+border-bottom: 2px solid transparent  margin-bottom: -1px
+font: 14px/500  color: var(--typo-muted)
+hover: color var(--on-surface) + background var(--surface)
+
+/* Active */
+color: var(--brand)  font-weight: 600
+border-bottom-color: var(--brand)  background: transparent</div>
+  </div>
+
+  <!-- SIDEBAR NAV -->
+  <div class="ds-section" id="nav">
+    <div class="ds-section-title">Sidebar Nav</div>
+    <div class="ds-section-sub">Fill-only interactions. margin-bottom:2px between items prevents active and hover states from visually bleeding together.</div>
+    <div class="component-frame">
+      <div class="nav-demo">
+        <div class="nav-item-d active"><span class="material-symbols-outlined ms-sm">restaurant_menu</span>Menu Performance</div>
+        <div class="nav-item-d"><span class="material-symbols-outlined ms-sm">trending_up</span>Sales</div>
+        <div class="nav-item-d"><span class="material-symbols-outlined ms-sm">group</span>Customers</div>
+      </div>
+    </div>
+    <div class="component-spec">/* Nav item */
+padding: 9px 14px  border-radius: 8px  font: 14px/400
+color: #6B7280  margin-bottom: 2px  border: none
+hover: background var(--surface) + color var(--on-surface)
+
+/* Active */
+background: var(--brand-container)  color: var(--brand)  font-weight: 600
+
+/* ⚠ margin-bottom: 2px is load-bearing */
+/* Without it, active + hover states appear merged */</div>
+  </div>
+
+  <!-- KPI CARDS -->
+  <div class="ds-section" id="kpi">
+    <div class="ds-section-title">KPI Cards</div>
+    <div class="ds-section-sub">No shadow on default. Subtle lift on hover. Delta arrows use semantic colors — never brand blue.<br><br>
+    <strong>On KPI card semantics:</strong> Card containers are intentionally colorless. Only the <em>delta row</em> uses semantic color — because it represents a comparison to a baseline. "Top seller" and "Lowest performer" are rankings, not states. They get no green/red treatment because: (1) ranking is a fact, not a performance signal, and (2) coloring them would imply improvement/decline without a comparison period. Delta color only appears where there is an explicit <em>vs last month</em> or similar baseline.</div>
+    <div class="component-frame">
+      <div class="demo-row" style="align-items:flex-start">
+        <div class="kpi-d"><div class="kpi-lbl">Net sales</div><div class="kpi-val">RM 118,275</div><div class="kpi-delta-up"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12V4M4 8l4-4 4 4"/></svg>+11.2% vs last month</div></div>
+        <div class="kpi-d"><div class="kpi-lbl">Avg order value</div><div class="kpi-val">RM 13.28</div><div class="kpi-delta-down"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4v8M4 8l4 4 4-4"/></svg>-0.4% vs last month</div></div>
+        <div class="kpi-d"><div class="kpi-lbl">Top seller</div><div class="kpi-val" style="font-size:16px;margin-top:4px">Nasi Lemak Ayam</div><div class="kpi-delta-flat">RM 8,420 / 612 sold</div></div>
+      </div>
+    </div>
+    <div class="component-spec">/* Card */
+background: var(--surface-white)  border: 1px solid var(--outline-subtle)
+border-radius: 12px  padding: 18px 20px  box-shadow: none
+transition: box-shadow .15s, transform .15s
+
+/* Hover */
+box-shadow: 0 4px 12px rgba(23,54,245,.07)  transform: translateY(-1px)
+
+/* Label */  font: 12px/600  color: var(--typo-muted)  margin-bottom: 8px
+/* Value */  font: 26px/700  color: var(--typo-navy)  tabular-nums
+/* Delta */  font: 12px/500  margin-top: 6px
+  up → var(--success)  |  down → var(--error)  |  flat → var(--on-surface-v)</div>
+  </div>
+
+  <!-- BADGES -->
+  <div class="ds-section" id="badges">
+    <div class="ds-section-title">Status Badges</div>
+    <div class="ds-section-sub">Semantic surface + matching text + 20% opacity border. Never use brand color for status badges.</div>
+    <div class="component-frame">
+      <div class="demo-row">
+        <span class="badge-d badge-success">Success</span>
+        <span class="badge-d badge-error">Error</span>
+        <span class="badge-d badge-warning">Warning</span>
+        <span class="badge-d badge-info">Info</span>
+        <span class="badge-d badge-neutral">Neutral</span>
+      </div>
+    </div>
+    <div class="component-spec">font: 10px/700  padding: 3px 9px  border-radius: var(--radius-full)  uppercase
+
+Success:  bg var(--success-bg)   text var(--success)   border rgba(22,163,74,.2)
+Error:    bg var(--error-bg)     text var(--error)     border rgba(225,29,72,.2)
+Warning:  bg var(--warning-bg)   text var(--warning)   border rgba(217,119,6,.2)
+Info:     bg var(--info-bg)      text var(--info)      border rgba(2,132,199,.2)
+Neutral:  bg var(--surface)      text var(--on-surface-v)  border rgba(68,71,78,.12)</div>
+  </div>
+
+  <!-- ALERTS -->
+  <div class="ds-section" id="alerts">
+    <div class="ds-section-title">Alert Banners</div>
+    <div class="ds-section-sub">Icon, text, and CTA all use the same semantic hue — never mix semantic surface with brand blue CTA.</div>
+    <div class="component-frame">
+      <div class="alert-d alert-warning">
+        <span class="material-symbols-outlined alert-icon" style="color:var(--warning);font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24">warning</span>
+        <span class="alert-text">3 unmapped items may be affecting your menu numbers.</span>
+        <span class="alert-action" style="color:var(--warning-text)">Review in Item Mapping <span class="material-symbols-outlined" style="font-size:13px">arrow_forward</span></span>
+      </div>
+      <div class="alert-d alert-error">
+        <span class="material-symbols-outlined alert-icon" style="color:var(--error);font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24">error</span>
+        <span class="alert-text">Data sync failed. Last successful sync was 3 hours ago.</span>
+        <span class="alert-action" style="color:var(--error)">Retry</span>
+      </div>
+      <div class="alert-d alert-success">
+        <span class="material-symbols-outlined alert-icon" style="color:var(--success);font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24">check_circle</span>
+        <span class="alert-text">Data synced successfully. All outlets are up to date.</span>
+      </div>
+      <div class="alert-d alert-info" style="margin-bottom:0">
+        <span class="material-symbols-outlined alert-icon" style="color:var(--info);font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24">info</span>
+        <span class="alert-text">We found 38 items from your connected channels. Mapping them takes about 5 minutes.</span>
+      </div>
+    </div>
+    <div class="component-spec">/* Rule: icon, text, CTA all use same semantic hue */
+Warning:  bg var(--warning-bg)  icon var(--warning)  text var(--warning-text)  CTA var(--warning-text)
+Error:    bg var(--error-bg)    icon var(--error)    text var(--error)          CTA var(--error)
+Success:  bg var(--success-bg)  icon var(--success)  text #166534
+Info:     bg var(--info-bg)     icon var(--info)     text #075985
+
+/* ✗ WRONG — brand blue CTA on warning surface */
+/* ✓ CORRECT — warning-text CTA on warning surface */</div>
+  </div>
+
+  <!-- TEXT FIELDS -->
+  <div class="ds-section" id="textfields">
+    <div class="ds-section-title">Text Fields</div>
+    <div class="ds-section-sub">Six states. Focus ring uses 3px brand shadow — never a colored border alone. Error and disabled are the only states that change background.</div>
+
+    <div class="ds-group-title">States</div>
+    <div class="component-frame">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start">
+
+        <!-- Default -->
+        <div style="background:var(--surface);border-radius:10px;padding:16px">
+          <div class="component-label" style="margin-bottom:12px">Default</div>
+          <div class="field-wrap">
+            <label class="field-label">Outlet name</label>
+            <div class="field-input-wrap">
+              <input class="field-input" type="text" placeholder="e.g. KLCC">
+            </div>
+            <div class="field-hint">The name shown in reports</div>
+          </div>
+        </div>
+
+        <!-- Focus -->
+        <div style="background:var(--surface);border-radius:10px;padding:16px">
+          <div class="component-label" style="margin-bottom:12px">Focus</div>
+          <div class="field-wrap">
+            <label class="field-label">Outlet name</label>
+            <div class="field-input-wrap">
+              <input class="field-input" type="text" placeholder="e.g. KLCC" style="border-color:var(--brand);box-shadow:0 0 0 3px rgba(23,54,245,.1)">
+            </div>
+            <div class="field-hint">The name shown in reports</div>
+          </div>
+        </div>
+
+        <!-- Filled -->
+        <div style="background:var(--surface);border-radius:10px;padding:16px">
+          <div class="component-label" style="margin-bottom:12px">Filled</div>
+          <div class="field-wrap">
+            <label class="field-label">Outlet name</label>
+            <div class="field-input-wrap">
+              <input class="field-input" type="text" value="KLCC">
+            </div>
+            <div class="field-hint">The name shown in reports</div>
+          </div>
+        </div>
+
+        <!-- Error -->
+        <div style="background:var(--surface);border-radius:10px;padding:16px">
+          <div class="component-label" style="margin-bottom:12px">Error</div>
+          <div class="field-wrap">
+            <label class="field-label">Outlet name <span class="required">*</span></label>
+            <div class="field-input-wrap">
+              <input class="field-input error" type="text" value="KL CC">
+            </div>
+            <div class="field-error-msg">
+              <span class="material-symbols-outlined" style="font-size:12px;color:var(--error)">error</span>
+              Outlet name already exists
+            </div>
+          </div>
+        </div>
+
+        <!-- Disabled -->
+        <div style="background:var(--surface);border-radius:10px;padding:16px">
+          <div class="component-label" style="margin-bottom:12px">Disabled</div>
+          <div class="field-wrap">
+            <label class="field-label" style="color:var(--typo-muted)">Outlet name</label>
+            <div class="field-input-wrap">
+              <input class="field-input" type="text" value="KLCC" disabled>
+            </div>
+            <div class="field-hint">Cannot be edited in this context</div>
+          </div>
+        </div>
+
+        <!-- Validated -->
+        <div style="background:var(--surface);border-radius:10px;padding:16px">
+          <div class="component-label" style="margin-bottom:12px">Validated</div>
+          <div class="field-wrap">
+            <label class="field-label">Outlet name</label>
+            <div class="field-input-wrap">
+              <input class="field-input has-right-icon" type="text" value="KLCC" style="border-color:var(--success)">
+              <span class="field-icon-right material-symbols-outlined" style="color:var(--success);font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24">check_circle</span>
+            </div>
+            <div class="field-success-msg">
+              <span class="material-symbols-outlined" style="font-size:12px;color:var(--success)">check_circle</span>
+              Name is available
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="ds-group-title">With Icons</div>
+    <div class="component-frame">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+        <div style="background:var(--surface);border-radius:10px;padding:16px">
+          <div class="component-label" style="margin-bottom:12px">Left icon</div>
+          <div class="field-wrap">
+            <label class="field-label">Search</label>
+            <div class="field-input-wrap">
+              <span class="field-icon-left material-symbols-outlined">search</span>
+              <input class="field-input has-left-icon" type="text" placeholder="Search items...">
+            </div>
+          </div>
+        </div>
+        <div style="background:var(--surface);border-radius:10px;padding:16px">
+          <div class="component-label" style="margin-bottom:12px">Right icon</div>
+          <div class="field-wrap">
+            <label class="field-label">Password</label>
+            <div class="field-input-wrap">
+              <input class="field-input has-right-icon" type="password" placeholder="Enter password">
+              <span class="field-icon-right material-symbols-outlined" onclick="this.previousElementSibling.type=this.previousElementSibling.type==='password'?'text':'password'">visibility</span>
+            </div>
+          </div>
+        </div>
+        <div style="background:var(--surface);border-radius:10px;padding:16px">
+          <div class="component-label" style="margin-bottom:12px">Prefix text</div>
+          <div class="field-wrap">
+            <label class="field-label">Amount</label>
+            <div class="field-input-wrap">
+              <span class="field-icon-left" style="font-size:13px;font-weight:600;color:var(--typo-muted);left:12px">RM</span>
+              <input class="field-input" type="number" placeholder="0.00" style="padding-left:38px">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-group-title">Textarea &amp; Select</div>
+    <div class="component-frame">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="background:var(--surface);border-radius:10px;padding:16px">
+          <div class="component-label" style="margin-bottom:12px">Textarea</div>
+          <div class="field-wrap">
+            <label class="field-label">Notes</label>
+            <textarea class="field-textarea" placeholder="Add any notes about this outlet..."></textarea>
+            <div class="field-hint">Max 200 characters</div>
+          </div>
+        </div>
+        <div style="background:var(--surface);border-radius:10px;padding:16px">
+          <div class="component-label" style="margin-bottom:12px">Select</div>
+          <div class="field-wrap">
+            <label class="field-label">Channel</label>
+            <select class="field-select">
+              <option value="" disabled selected>Select a channel</option>
+              <option>POS</option>
+              <option>GrabFood</option>
+              <option>Mini Program</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="component-spec">/* Base */
+padding: 10px 12px  border: 1px solid var(--outline-v)
+border-radius: 8px  font: 14px/400 Urbanist  color: var(--on-surface)
+background: var(--surface-white)  transition: border-color .15s, box-shadow .15s
+
+placeholder: color var(--typo-muted)
+
+/* Hover (not focused) */
+border-color: var(--on-surface-v)
+
+/* Focus */
+border-color: var(--brand)
+box-shadow: 0 0 0 3px rgba(23,54,245,.1)   ← 3px ring, not just border
+
+/* Filled */ — same as default (border stays subtle when not focused)
+
+/* Error */
+border-color: var(--error)
+focus → box-shadow: 0 0 0 3px rgba(225,29,72,.1)
+message: 11px var(--error) + error icon
+
+/* Validated */
+border-color: var(--success)  right icon: check_circle in success color
+
+/* Disabled */
+background: var(--surface)  color: var(--typo-muted)
+border-color: var(--outline-subtle)  cursor: not-allowed</div>
+  </div>
+
+  <!-- TOGGLES -->
+  <div class="ds-section" id="toggles">
+    <div class="ds-section-title">Toggles</div>
+    <div class="ds-section-sub">Segmented control. Active = white pill with soft shadow inside a surface track. No borders.</div>
+    <div class="component-frame">
+      <div class="demo-row">
+        <div class="toggle-d">
+          <button class="toggle-btn-d active">Table</button>
+          <button class="toggle-btn-d">Chart</button>
+        </div>
+        <div class="toggle-d">
+          <button class="toggle-btn-d active">Gross RM</button>
+          <button class="toggle-btn-d">Qty sold</button>
+          <button class="toggle-btn-d">% of sales</button>
+        </div>
+      </div>
+    </div>
+    <div class="component-spec">/* Track */
+background: var(--surface)  border-radius: 8px  padding: 3px
+
+/* Option */
+padding: 5px 12px  border-radius: 6px  font: 12px/500  border: none
+hover: background rgba(255,255,255,.6)
+
+/* Active */
+background: var(--surface-white)  color: var(--brand)
+font-weight: 600  box-shadow: 0 1px 2px rgba(0,0,0,.07)</div>
+  </div>
+
+  <!-- ICON CONTAINERS -->
+  <div class="ds-section" id="icons">
+    <div class="ds-section-title">Icon Containers</div>
+    <div class="ds-section-sub">Container surface always matches the icon hue. Never put a warning icon on a brand-blue surface.</div>
+    <div class="component-frame">
+      <div class="demo-row">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <div class="icon-container icon-brand"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24">auto_awesome</span></div>
+          <div style="font-size:11px;color:var(--typo-muted)">Brand</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <div class="icon-container icon-success"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24">check_circle</span></div>
+          <div style="font-size:11px;color:var(--typo-muted)">Success</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <div class="icon-container icon-warning"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24">warning</span></div>
+          <div style="font-size:11px;color:var(--typo-muted)">Warning</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <div class="icon-container icon-error"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24">error</span></div>
+          <div style="font-size:11px;color:var(--typo-muted)">Error</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <div class="icon-container icon-neutral"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24">link_off</span></div>
+          <div style="font-size:11px;color:var(--typo-muted)">Neutral</div>
+        </div>
+      </div>
+    </div>
+    <div class="component-spec">/* Container */
+width: 40px  height: 40px  border-radius: 10px  display: flex  align-items: center
+
+brand:   background var(--brand-container)   icon color var(--brand)
+success: background var(--success-bg)        icon color var(--success)
+warning: background var(--warning-bg)        icon color var(--warning)
+error:   background var(--error-bg)          icon color var(--error)
+neutral: background var(--surface)           icon color var(--on-surface-v)</div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="ds-section" id="table">
+    <div class="ds-section-title">Table</div>
+    <div class="ds-section-sub">Zebra rows via hover only (no alternating background). Two-level border system: th gets outline-v, td gets outline-subtle.</div>
+    <div class="component-frame" style="padding:0">
+      <table class="table-preview">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Item</th>
+            <th style="text-align:right">Gross RM</th>
+            <th style="text-align:right">Qty sold</th>
+            <th style="text-align:right">% of sales</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="color:var(--typo-muted);font-size:12px">1</td>
+            <td><div style="font-weight:600;font-size:13px;color:var(--typo-navy)">Nasi Lemak Ayam</div><div style="font-size:11px;color:var(--on-surface-v)">Rice</div></td>
+            <td style="text-align:right;font-variant-numeric:tabular-nums">RM 8,420.00</td>
+            <td style="text-align:right;font-variant-numeric:tabular-nums">612</td>
+            <td style="text-align:right;font-variant-numeric:tabular-nums">6.8%</td>
+          </tr>
+          <tr>
+            <td style="color:var(--typo-muted);font-size:12px">2</td>
+            <td><div style="font-weight:600;font-size:13px;color:var(--typo-navy)">Mee Goreng Mamak</div><div style="font-size:11px;color:var(--on-surface-v)">Noodles</div></td>
+            <td style="text-align:right;font-variant-numeric:tabular-nums">RM 6,210.00</td>
+            <td style="text-align:right;font-variant-numeric:tabular-nums">414</td>
+            <td style="text-align:right;font-variant-numeric:tabular-nums">5.0%</td>
+          </tr>
+          <tr>
+            <td style="color:var(--typo-muted);font-size:12px">3</td>
+            <td><div style="font-weight:600;font-size:13px;color:var(--typo-navy)">Teh Tarik</div><div style="font-size:11px;color:var(--on-surface-v)">Drinks</div></td>
+            <td style="text-align:right;font-variant-numeric:tabular-nums">RM 4,980.00</td>
+            <td style="text-align:right;font-variant-numeric:tabular-nums">996</td>
+            <td style="text-align:right;font-variant-numeric:tabular-nums">4.0%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="component-spec">/* Header */
+font: 11px/700  uppercase  letter-spacing: .04em  color: var(--typo-muted)
+padding: 12px 16px  background: var(--outline-subtle)
+border-bottom: 1px solid var(--outline-v)
+
+/* Cell */
+font: 13px/400  color: var(--on-surface)  padding: 14px 16px
+border-bottom: 1px solid var(--outline-subtle)
+
+/* Row hover */  background: var(--surface)
+/* Last row */   border-bottom: none</div>
+  </div>
+
+  <!-- EMPTY STATES -->
+  <div class="ds-section" id="empty">
+    <div class="ds-section-title">Empty States</div>
+    <div class="ds-section-sub">Keep page structure intact. Replace data with an icon + message in-place. Use semantic icon surface — never brand blue for warning states.</div>
+    <div class="component-frame">
+      <div class="demo-row" style="align-items:flex-start;gap:24px">
+        <div class="empty-d" style="flex:1">
+          <div class="empty-icon-d" style="background:var(--brand-container)"><span class="material-symbols-outlined" style="font-size:28px;color:var(--brand);font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24">link_off</span></div>
+          <div style="font-size:15px;font-weight:600;color:var(--typo-navy);margin-bottom:6px">No data source</div>
+          <div style="font-size:13px;color:var(--on-surface-v);line-height:1.6;margin-bottom:16px">Connect your POS or delivery channel to start seeing data.</div>
+          <button class="btn-primary" style="font-size:13px;padding:8px 16px">Connect now</button>
+        </div>
+        <div class="empty-d" style="flex:1">
+          <div class="empty-icon-d" style="background:var(--warning-bg)"><span class="material-symbols-outlined" style="font-size:28px;color:var(--warning);font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24">sync_problem</span></div>
+          <div style="font-size:15px;font-weight:600;color:var(--typo-navy);margin-bottom:6px">Items not mapped</div>
+          <div style="font-size:13px;color:var(--on-surface-v);line-height:1.6;margin-bottom:16px">38 items found. Map them to see performance data.</div>
+          <button class="btn-primary" style="font-size:13px;padding:8px 16px">Go to Item Mapping</button>
+        </div>
+      </div>
+    </div>
+    <div class="component-spec">/* Icon wrap */ width: 64px  height: 64px  border-radius: 18px  margin-bottom: 16px
+/* Title */    font: 15px/600  color: var(--typo-navy)  margin-bottom: 6px
+/* Sub */      font: 13px/400  color: var(--on-surface-v)  line-height: 1.6
+
+No data source → icon-brand surface (brand-container)
+Not mapped    → icon-warning surface (warning-bg)
+Error state   → icon-error surface (error-bg)</div>
+  </div>
+
+  <!-- DATAVIZ -->
+  <div class="ds-section" id="dataviz">
+    <div class="ds-section-title">Dataviz Palette</div>
+    <div class="ds-section-sub">Always cycle in order. Never reuse semantic or brand colors in charts. Shade variants for >6 series.</div>
+    <div class="component-frame">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;gap:8px;align-items:center">
+          <div style="width:28px;height:28px;background:#3730A3;border-radius:6px;flex-shrink:0"></div>
+          <div style="width:28px;height:28px;background:#10C8A0;border-radius:6px;flex-shrink:0"></div>
+          <div style="width:28px;height:28px;background:#F07830;border-radius:6px;flex-shrink:0"></div>
+          <div style="width:28px;height:28px;background:#F8C020;border-radius:6px;flex-shrink:0"></div>
+          <div style="width:28px;height:28px;background:#7C3AED;border-radius:6px;flex-shrink:0"></div>
+          <div style="width:28px;height:28px;background:#C040D8;border-radius:6px;flex-shrink:0"></div>
+          <div style="font-size:12px;color:var(--typo-muted);margin-left:8px">→ cycle repeats with lighter shades for series 7+</div>
+        </div>
+        <div class="dv-row">
+          <div class="dv-chip"><div class="dv-dot" style="background:#3730A3"></div><div><div class="dv-name">Deep Indigo</div><div class="dv-hex">--dv-indigo · #3730A3</div></div></div>
+          <div class="dv-chip"><div class="dv-dot" style="background:#10C8A0"></div><div><div class="dv-name">Teal</div><div class="dv-hex">--dv-teal · #10C8A0</div></div></div>
+          <div class="dv-chip"><div class="dv-dot" style="background:#F07830"></div><div><div class="dv-name">Orange</div><div class="dv-hex">--dv-orange · #F07830</div></div></div>
+          <div class="dv-chip"><div class="dv-dot" style="background:#F8C020"></div><div><div class="dv-name">Yellow</div><div class="dv-hex">--dv-yellow · #F8C020</div></div></div>
+          <div class="dv-chip"><div class="dv-dot" style="background:#7C3AED"></div><div><div class="dv-name">Purple</div><div class="dv-hex">--dv-purple · #7C3AED</div></div></div>
+          <div class="dv-chip"><div class="dv-dot" style="background:#C040D8"></div><div><div class="dv-name">Magenta</div><div class="dv-hex">--dv-magenta · #C040D8</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="component-spec">/* Usage — always sequential, never skip */
+Series 1: var(--dv-indigo)  #3730A3
+Series 2: var(--dv-teal)    #10C8A0
+Series 3: var(--dv-orange)  #F07830
+Series 4: var(--dv-yellow)  #F8C020
+Series 5: var(--dv-purple)  #7C3AED
+Series 6: var(--dv-magenta) #C040D8
+
+/* ✗ WRONG — using var(--brand) or var(--success) in charts */
+/* ✓ CORRECT — always from dv- token set */</div>
+  </div>
+
+  <!-- SPARKLE -->
+  <div class="ds-section" id="sparkle">
+    <div class="ds-section-title">Sparkle</div>
+    <div class="ds-section-sub">The Genie logo mark. Gold, not brand blue. Hover interaction: scale + rotate + warm glow. Used exclusively for the product identity — never as a generic icon.</div>
+    <div class="component-frame">
+      <div class="demo-row" style="align-items:center;gap:24px">
+        <div>
+          <div style="font-size:11px;color:var(--typo-muted);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:.05em">Default</div>
+          <div class="sparkle-demo"><span class="material-symbols-outlined" style="font-size:24px;color:var(--sparkle);font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24">auto_awesome</span></div>
+        </div>
+        <div>
+          <div style="font-size:11px;color:var(--typo-muted);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:.05em">Hover this →</div>
+          <div class="sparkle-demo"><span class="material-symbols-outlined" style="font-size:24px;color:var(--sparkle);font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24">auto_awesome</span></div>
+        </div>
+        <div style="font-size:13px;color:var(--on-surface-v);max-width:240px;line-height:1.6">Hover shows: scale(1.18) + rotate(12deg) + drop-shadow glow in sparkle-glow color</div>
+      </div>
+    </div>
+    <div class="component-spec">color: var(--sparkle)  /* #F8C020 — never var(--brand) */
+font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24
+transition: transform .2s ease, filter .2s ease
+
+/* Hover */
+transform: scale(1.18) rotate(12deg)
+filter: drop-shadow(0 0 7px var(--sparkle-glow))
+/* var(--sparkle-glow) = rgba(248,192,32,.35) */</div>
+  </div>
+
+
+  <!-- FILTER BAR -->
+  <div class="ds-section" id="filter-bar">
+    <div class="ds-section-title">Filter Bar</div>
+    <div class="ds-section-sub">Horizontal pill row above module tabs. Always visible. Sticks to top on scroll. Contains period, range, contextual, and the Filters pill. Period and range are joined — selecting one updates the other's context.</div>
+
+    <div class="ds-group-title">Period selector</div>
+    <div class="component-frame" style="overflow:visible">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+        <div class="fbp-seg" id="dem-seg" style="display:inline-flex;flex-shrink:0">
+          <div class="fbp" id="dem-period-pill" onclick="demToggle('period',this)"
+               style="display:inline-flex;align-items:center;gap:5px;padding:0 12px;height:36px;background:var(--surface-white);border:1px solid var(--outline-v);border-radius:8px 0 0 8px;border-right:none;font-size:13px;font-weight:500;color:var(--on-surface-v);cursor:pointer;white-space:nowrap;user-select:none">
+            <span id="dem-period-lbl">Monthly</span>
+            <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg>
+          </div>
+          <div class="fbp" id="dem-range-pill" onclick="demToggle('period',this)"
+               style="display:inline-flex;align-items:center;gap:5px;padding:0 12px;height:36px;background:var(--surface-white);border:1px solid var(--outline-v);border-radius:0 8px 8px 0;border-left:1px solid var(--outline-subtle);font-size:13px;font-weight:500;color:var(--on-surface-v);cursor:pointer;white-space:nowrap;user-select:none">
+            <span class="material-symbols-outlined" style="font-size:13px;color:var(--typo-muted)">calendar_today</span>
+            <span id="dem-range-lbl">May 2026</span>
+            <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg>
+          </div>
+        </div>
+        <div id="dem-summary" style="font-size:12px;color:var(--on-surface-v);display:flex;align-items:center;gap:4px">
+          <span class="material-symbols-outlined" style="font-size:13px;color:var(--typo-muted)">calendar_today</span>
+          <span id="dem-summary-txt">May 1 – May 31, 2026</span>
+        </div>
+      </div>
+      <!-- period dropdown inline below the pills -->
+      <div id="dem-dd-period" style="display:none;background:var(--surface-white);border:1px solid var(--outline-v);border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.08);overflow:hidden;max-width:400px">
+        <div style="display:flex">
+          <div style="min-width:140px;border-right:1px solid var(--outline-subtle)">
+            <div style="font-size:10px;font-weight:700;color:var(--typo-muted);text-transform:uppercase;letter-spacing:.05em;padding:10px 14px 6px">Period</div>
+            <div class="dem-radio dem-active" data-p="Monthly" onclick="demSetPeriod(this)" style="display:flex;align-items:center;gap:10px;padding:9px 14px;cursor:pointer;font-size:13px;font-weight:500;background:var(--brand-container);color:var(--brand)"><div class="dem-dot" style="width:15px;height:15px;border:1.5px solid var(--brand);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center"><div style="width:7px;height:7px;background:var(--brand);border-radius:50%"></div></div>Monthly</div>
+            <div class="dem-radio" data-p="Quarterly" onclick="demSetPeriod(this)" style="display:flex;align-items:center;gap:10px;padding:9px 14px;cursor:pointer;font-size:13px;font-weight:500;color:var(--on-surface-v)"><div class="dem-dot" style="width:15px;height:15px;border:1.5px solid var(--outline-v);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center"></div>Quarterly</div>
+            <div class="dem-radio" data-p="Half-Yearly" onclick="demSetPeriod(this)" style="display:flex;align-items:center;gap:10px;padding:9px 14px;cursor:pointer;font-size:13px;font-weight:500;color:var(--on-surface-v)"><div class="dem-dot" style="width:15px;height:15px;border:1.5px solid var(--outline-v);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center"></div>Half-Yearly</div>
+            <div class="dem-radio" data-p="Yearly" onclick="demSetPeriod(this)" style="display:flex;align-items:center;gap:10px;padding:9px 14px;cursor:pointer;font-size:13px;font-weight:500;color:var(--on-surface-v)"><div class="dem-dot" style="width:15px;height:15px;border:1.5px solid var(--outline-v);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center"></div>Yearly</div>
+          </div>
+          <div style="flex:1;min-width:200px" id="dem-range-picker"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-group-title">Custom range</div>
+    <div class="component-frame">
+      <div style="display:inline-flex;align-items:center;gap:5px;padding:0 12px;height:36px;background:var(--surface-white);border:1px solid var(--outline-v);border-radius:8px;font-size:13px;font-weight:500;color:var(--on-surface-v);cursor:pointer;user-select:none;margin-bottom:12px" onclick="demToggleCr()" id="dem-cr-pill">
+        <span class="material-symbols-outlined" style="font-size:13px;color:var(--typo-muted)">date_range</span>
+        <span id="dem-cr-lbl">Select custom range</span>
+      </div>
+      <div id="dem-dd-cr" style="display:none;background:var(--surface-white);border:1px solid var(--outline-v);border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.08);overflow:hidden;max-width:300px">
+        <div style="font-size:10px;font-weight:700;color:var(--typo-muted);text-transform:uppercase;letter-spacing:.05em;padding:10px 14px 6px">Custom range</div>
+        <div style="padding:0 14px 14px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:8px">
+            <input type="date" id="dem-cr-from" value="2026-05-01" style="flex:1;padding:9px 10px;border:1px solid var(--outline-v);border-radius:8px;font-family:Urbanist,sans-serif;font-size:13px;color:var(--on-surface);outline:none;min-width:0">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10"/></svg>
+            <input type="date" id="dem-cr-to" value="2026-05-31" style="flex:1;padding:9px 10px;border:1px solid var(--outline-v);border-radius:8px;font-family:Urbanist,sans-serif;font-size:13px;color:var(--on-surface);outline:none;min-width:0">
+          </div>
+          <button onclick="demApplyCr()" style="width:100%;padding:10px;background:var(--brand);border:none;border-radius:8px;font-family:Urbanist,sans-serif;font-size:13px;font-weight:600;color:#fff;cursor:pointer">Apply range</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-group-title">All categories</div>
+    <div class="component-frame">
+      <div style="display:inline-flex;align-items:center;gap:5px;padding:0 12px;height:36px;background:var(--surface-white);border:1px solid var(--outline-v);border-radius:8px;font-size:13px;font-weight:500;color:var(--on-surface-v);cursor:pointer;user-select:none;margin-bottom:12px" onclick="demToggleCat()" id="dem-cat-pill">
+        <span id="dem-cat-lbl">All categories</span>
+        <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg>
+      </div>
+      <div id="dem-dd-cat" style="display:none;background:var(--surface-white);border:1px solid var(--outline-v);border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.08);overflow:hidden;max-width:200px">
+        <div onclick="demCatAll(this)" style="display:flex;align-items:center;gap:8px;padding:9px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--on-surface);border-bottom:1px solid var(--outline-subtle)" id="dem-cat-all-row">
+          <div id="dem-cat-all-chk" style="width:15px;height:15px;border:1.5px solid var(--brand);border-radius:4px;flex-shrink:0;background:var(--brand);display:flex;align-items:center;justify-content:center">
+            <div style="width:4px;height:7px;border:2px solid #fff;border-top:none;border-left:none;transform:rotate(40deg);margin-top:-1px"></div>
+          </div>
+          All categories
+        </div>
+        <div class="dem-cat-row" onclick="demCatToggle(this)" style="display:flex;align-items:center;gap:8px;padding:9px 14px;cursor:pointer;font-size:13px;color:var(--on-surface-v)"><div class="dem-cat-chk dem-chk-on" style="width:15px;height:15px;border:1.5px solid var(--brand);border-radius:4px;flex-shrink:0;background:var(--brand);display:flex;align-items:center;justify-content:center"><div style="width:4px;height:7px;border:2px solid #fff;border-top:none;border-left:none;transform:rotate(40deg);margin-top:-1px"></div></div>Rice</div>
+        <div class="dem-cat-row" onclick="demCatToggle(this)" style="display:flex;align-items:center;gap:8px;padding:9px 14px;cursor:pointer;font-size:13px;color:var(--on-surface-v)"><div class="dem-cat-chk dem-chk-on" style="width:15px;height:15px;border:1.5px solid var(--brand);border-radius:4px;flex-shrink:0;background:var(--brand);display:flex;align-items:center;justify-content:center"><div style="width:4px;height:7px;border:2px solid #fff;border-top:none;border-left:none;transform:rotate(40deg);margin-top:-1px"></div></div>Noodles</div>
+        <div class="dem-cat-row" onclick="demCatToggle(this)" style="display:flex;align-items:center;gap:8px;padding:9px 14px;cursor:pointer;font-size:13px;color:var(--on-surface-v)"><div class="dem-cat-chk dem-chk-on" style="width:15px;height:15px;border:1.5px solid var(--brand);border-radius:4px;flex-shrink:0;background:var(--brand);display:flex;align-items:center;justify-content:center"><div style="width:4px;height:7px;border:2px solid #fff;border-top:none;border-left:none;transform:rotate(40deg);margin-top:-1px"></div></div>Drinks</div>
+        <div class="dem-cat-row" onclick="demCatToggle(this)" style="display:flex;align-items:center;gap:8px;padding:9px 14px;cursor:pointer;font-size:13px;color:var(--on-surface-v)"><div class="dem-cat-chk dem-chk-on" style="width:15px;height:15px;border:1.5px solid var(--brand);border-radius:4px;flex-shrink:0;background:var(--brand);display:flex;align-items:center;justify-content:center"><div style="width:4px;height:7px;border:2px solid #fff;border-top:none;border-left:none;transform:rotate(40deg);margin-top:-1px"></div></div>Bread</div>
+        <div class="dem-cat-row" onclick="demCatToggle(this)" style="display:flex;align-items:center;gap:8px;padding:9px 14px;cursor:pointer;font-size:13px;color:var(--on-surface-v)"><div class="dem-cat-chk dem-chk-on" style="width:15px;height:15px;border:1.5px solid var(--brand);border-radius:4px;flex-shrink:0;background:var(--brand);display:flex;align-items:center;justify-content:center"><div style="width:4px;height:7px;border:2px solid #fff;border-top:none;border-left:none;transform:rotate(40deg);margin-top:-1px"></div></div>Desserts</div>
+        <div style="padding:8px 14px;border-top:1px solid var(--outline-subtle);display:flex;justify-content:flex-end;gap:6px">
+          <button onclick="document.getElementById('dem-dd-cat').style.display='none'" style="padding:6px 12px;background:none;border:1px solid var(--outline-v);border-radius:6px;font-family:Urbanist,sans-serif;font-size:12px;font-weight:500;color:var(--on-surface-v);cursor:pointer">Cancel</button>
+          <button onclick="demApplyCat()" style="padding:6px 14px;background:var(--brand);border:none;border-radius:6px;font-family:Urbanist,sans-serif;font-size:12px;font-weight:600;color:#fff;cursor:pointer">Apply</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    // ── PERIOD DEMO ──
+    const DEM_MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const DEM_MDAYS=[31,28,31,30,31,30,31,31,30,31,30,31];
+    let demState={period:'Monthly',year:2026,month:4,quarter:1,half:0};
+
+    function demToggle(id,el){
+      const dd=document.getElementById('dem-dd-'+id);
+      const open=dd.style.display!=='none';
+      // close all dem dropdowns
+      ['period'].forEach(x=>document.getElementById('dem-dd-'+x).style.display='none');
+      if(!open){dd.style.display='block';demRenderPicker();}
+    }
+    function demSetPeriod(el){
+      demState.period=el.dataset.p;
+      document.querySelectorAll('.dem-radio').forEach(r=>{
+        r.style.background='';r.style.color='var(--on-surface-v)';
+        const d=r.querySelector('.dem-dot');
+        if(d){d.style.borderColor='var(--outline-v)';d.style.display='flex';d.style.alignItems='center';d.style.justifyContent='center';d.innerHTML='';}
+      });
+      el.style.background='var(--brand-container)';el.style.color='var(--brand)';
+      const d=el.querySelector('.dem-dot');
+      if(d){d.style.borderColor='var(--brand)';d.style.display='flex';d.style.alignItems='center';d.style.justifyContent='center';d.innerHTML='<div style="width:7px;height:7px;background:var(--brand);border-radius:50%"></div>';}
+      document.getElementById('dem-period-lbl').textContent=demState.period;
+      demRenderPicker();
+      demUpdateRangeLbl();
+      demUpdateSummary();
+      demActivateSeg();
+    }
+    function demRenderPicker(){
+      const c=document.getElementById('dem-range-picker');
+      const p=demState.period,y=demState.year;
+      const leap=y%4===0&&(y%100!==0||y%400===0);
+      const d=[...DEM_MDAYS];if(leap)d[1]=29;
+      if(p==='Monthly'){
+        c.innerHTML=`<div style="font-size:10px;font-weight:700;color:var(--typo-muted);text-transform:uppercase;letter-spacing:.05em;padding:10px 14px 6px">Month</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 14px 4px;border-bottom:1px solid var(--outline-subtle)">
+            <button onclick="event.stopPropagation();demChangeYear(-1)" style="width:26px;height:26px;border:none;background:transparent;border-radius:6px;cursor:pointer;font-size:14px;color:var(--typo-muted)">‹</button>
+            <span style="font-size:13px;font-weight:700;color:var(--typo-navy)">${y}</span>
+            <button onclick="event.stopPropagation();demChangeYear(1)" style="width:26px;height:26px;border:none;background:transparent;border-radius:6px;cursor:pointer;font-size:14px;color:var(--typo-muted)">›</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:8px">${DEM_MONTHS.map((m,i)=>`<div onclick="event.stopPropagation();demPickMonth(${i})" style="padding:8px 4px;text-align:center;font-size:13px;border-radius:6px;cursor:pointer;background:${i===demState.month?'var(--brand)':'transparent'};color:${i===demState.month?'#fff':'var(--on-surface-v)'};font-weight:${i===demState.month?'600':'400'}">${m}</div>`).join('')}</div>`;
+      } else if(p==='Quarterly'){
+        const qs=[['Q1','Jan–Mar'],['Q2','Apr–Jun'],['Q3','Jul–Sep'],['Q4','Oct–Dec']];
+        c.innerHTML=`<div style="font-size:10px;font-weight:700;color:var(--typo-muted);text-transform:uppercase;letter-spacing:.05em;padding:10px 14px 6px">Quarter</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 14px 4px;border-bottom:1px solid var(--outline-subtle)">
+            <button onclick="event.stopPropagation();demChangeYear(-1)" style="width:26px;height:26px;border:none;background:transparent;border-radius:6px;cursor:pointer;font-size:14px;color:var(--typo-muted)">‹</button>
+            <span style="font-size:13px;font-weight:700;color:var(--typo-navy)">${y}</span>
+            <button onclick="event.stopPropagation();demChangeYear(1)" style="width:26px;height:26px;border:none;background:transparent;border-radius:6px;cursor:pointer;font-size:14px;color:var(--typo-muted)">›</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px">${qs.map((q,i)=>`<div onclick="event.stopPropagation();demPickQuarter(${i})" style="padding:12px;text-align:center;border-radius:8px;cursor:pointer;border:1px solid ${i===demState.quarter?'rgba(23,54,245,.2)':'var(--outline-v)'};background:${i===demState.quarter?'var(--brand-container)':'transparent'};color:${i===demState.quarter?'var(--brand)':'var(--on-surface-v)'}"><div style="font-size:13px;font-weight:600">${q[0]}</div><div style="font-size:11px;margin-top:2px;opacity:.7">${q[1]}</div></div>`).join('')}</div>`;
+      } else if(p==='Half-Yearly'){
+        const hs=[['H1','Jan–Jun'],['H2','Jul–Dec']];
+        c.innerHTML=`<div style="font-size:10px;font-weight:700;color:var(--typo-muted);text-transform:uppercase;letter-spacing:.05em;padding:10px 14px 6px">Half</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 14px 4px;border-bottom:1px solid var(--outline-subtle)">
+            <button onclick="event.stopPropagation();demChangeYear(-1)" style="width:26px;height:26px;border:none;background:transparent;border-radius:6px;cursor:pointer;font-size:14px;color:var(--typo-muted)">‹</button>
+            <span style="font-size:13px;font-weight:700;color:var(--typo-navy)">${y}</span>
+            <button onclick="event.stopPropagation();demChangeYear(1)" style="width:26px;height:26px;border:none;background:transparent;border-radius:6px;cursor:pointer;font-size:14px;color:var(--typo-muted)">›</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;padding:10px">${hs.map((h,i)=>`<div onclick="event.stopPropagation();demPickHalf(${i})" style="padding:12px;text-align:center;border-radius:8px;cursor:pointer;border:1px solid ${i===demState.half?'rgba(23,54,245,.2)':'var(--outline-v)'};background:${i===demState.half?'var(--brand-container)':'transparent'};color:${i===demState.half?'var(--brand)':'var(--on-surface-v)'}"><div style="font-size:13px;font-weight:600">${h[0]}</div><div style="font-size:11px;margin-top:2px;opacity:.7">${h[1]}</div></div>`).join('')}</div>`;
+      } else if(p==='Yearly'){
+        c.innerHTML=`<div style="font-size:10px;font-weight:700;color:var(--typo-muted);text-transform:uppercase;letter-spacing:.05em;padding:10px 14px 6px">Year</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px">
+            <button onclick="event.stopPropagation();demChangeYear(-1)" style="width:32px;height:32px;border:none;background:var(--surface);border-radius:8px;cursor:pointer;font-size:16px;color:var(--on-surface-v)">‹</button>
+            <span style="font-size:22px;font-weight:700;color:var(--typo-navy)">${y}</span>
+            <button onclick="event.stopPropagation();demChangeYear(1)" style="width:32px;height:32px;border:none;background:var(--surface);border-radius:8px;cursor:pointer;font-size:16px;color:var(--on-surface-v)">›</button>
+          </div>`;
+      }
+    }
+    function demChangeYear(d){demState.year+=d;demRenderPicker();if(demState.period==='Yearly'){demUpdateRangeLbl();demUpdateSummary();demActivateSeg();}}
+    function demPickMonth(i){demState.month=i;demUpdateRangeLbl();demUpdateSummary();demActivateSeg();document.getElementById('dem-dd-period').style.display='none';}
+    function demPickQuarter(i){demState.quarter=i;demUpdateRangeLbl();demUpdateSummary();demActivateSeg();document.getElementById('dem-dd-period').style.display='none';}
+    function demPickHalf(i){demState.half=i;demUpdateRangeLbl();demUpdateSummary();demActivateSeg();document.getElementById('dem-dd-period').style.display='none';}
+    function demUpdateRangeLbl(){
+      const p=demState.period,y=demState.year;
+      let t='';
+      if(p==='Monthly')t=DEM_MONTHS[demState.month]+' '+y;
+      else if(p==='Quarterly')t='Q'+(demState.quarter+1)+' '+y;
+      else if(p==='Half-Yearly')t='H'+(demState.half+1)+' '+y;
+      else if(p==='Yearly')t=''+y;
+      document.getElementById('dem-range-lbl').textContent=t;
+    }
+    function demUpdateSummary(){
+      const p=demState.period,y=demState.year;
+      const leap=y%4===0&&(y%100!==0||y%400===0);
+      const d=[...DEM_MDAYS];if(leap)d[1]=29;
+      let t='';
+      if(p==='Monthly')t=DEM_MONTHS[demState.month]+' 1 – '+DEM_MONTHS[demState.month]+' '+d[demState.month]+', '+y;
+      else if(p==='Quarterly'){const s=demState.quarter*3;t=DEM_MONTHS[s]+' 1 – '+DEM_MONTHS[s+2]+' '+d[s+2]+', '+y;}
+      else if(p==='Half-Yearly'){const s=demState.half*6;t=DEM_MONTHS[s]+' 1 – '+DEM_MONTHS[s+5]+' '+d[s+5]+', '+y;}
+      else if(p==='Yearly')t='Jan 1 – Dec 31, '+y;
+      document.getElementById('dem-summary-txt').textContent=t;
+    }
+    function demActivateSeg(){
+      const s=document.getElementById('dem-seg');
+      const pills=s.querySelectorAll('.fbp');
+      pills.forEach(p=>{p.style.background='var(--brand-container)';p.style.borderColor='rgba(23,54,245,.15)';p.style.color='var(--brand)';p.style.fontWeight='600';});
+      const ico=s.querySelector('.material-symbols-outlined');
+      if(ico)ico.style.color='var(--brand)';
+    }
+
+    // ── CUSTOM RANGE DEMO ──
+    function demToggleCr(){
+      const dd=document.getElementById('dem-dd-cr');
+      dd.style.display=dd.style.display==='none'?'block':'none';
+    }
+    function demApplyCr(){
+      const f=document.getElementById('dem-cr-from').value;
+      const t=document.getElementById('dem-cr-to').value;
+      if(!f||!t)return;
+      const fmt=d=>{const[y,m,dy]=d.split('-');return (+dy)+' '+DEM_MONTHS[+m-1]+' '+y;};
+      const lbl=fmt(f)+' – '+fmt(t);
+      const pill=document.getElementById('dem-cr-pill');
+      document.getElementById('dem-cr-lbl').textContent=lbl;
+      pill.style.background='var(--brand-container)';pill.style.borderColor='rgba(23,54,245,.15)';pill.style.color='var(--brand)';
+      document.getElementById('dem-dd-cr').style.display='none';
+    }
+
+    // ── CATEGORY DEMO ──
+    function demToggleCat(){
+      const dd=document.getElementById('dem-dd-cat');
+      dd.style.display=dd.style.display==='none'?'block':'none';
+    }
+    function demCatToggle(el){
+      const chk=el.querySelector('.dem-cat-chk');
+      const on=chk.classList.contains('dem-chk-on');
+      if(on){chk.classList.remove('dem-chk-on');chk.style.background='transparent';chk.style.borderColor='var(--outline-v)';chk.innerHTML='';}
+      else{chk.classList.add('dem-chk-on');chk.style.background='var(--brand)';chk.style.borderColor='var(--brand)';chk.innerHTML='<div style="width:4px;height:7px;border:2px solid #fff;border-top:none;border-left:none;transform:rotate(40deg);margin-top:-1px"></div>';}
+      demSyncCatAll();
+    }
+    function demCatAll(el){
+      const rows=document.querySelectorAll('.dem-cat-row');
+      const allChk=document.getElementById('dem-cat-all-chk');
+      const allOn=[...rows].every(r=>r.querySelector('.dem-cat-chk').classList.contains('dem-chk-on'));
+      rows.forEach(r=>{
+        const c=r.querySelector('.dem-cat-chk');
+        if(allOn){c.classList.remove('dem-chk-on');c.style.background='transparent';c.style.borderColor='var(--outline-v)';c.innerHTML='';}
+        else{c.classList.add('dem-chk-on');c.style.background='var(--brand)';c.style.borderColor='var(--brand)';c.innerHTML='<div style="width:4px;height:7px;border:2px solid #fff;border-top:none;border-left:none;transform:rotate(40deg);margin-top:-1px"></div>';}
+      });
+      if(allOn){allChk.style.background='transparent';allChk.style.borderColor='var(--outline-v)';allChk.innerHTML='';}
+      else{allChk.style.background='var(--brand)';allChk.style.borderColor='var(--brand)';allChk.innerHTML='<div style="width:4px;height:7px;border:2px solid #fff;border-top:none;border-left:none;transform:rotate(40deg);margin-top:-1px"></div>';}
+    }
+    function demSyncCatAll(){
+      const rows=document.querySelectorAll('.dem-cat-row');
+      const allChk=document.getElementById('dem-cat-all-chk');
+      const on=[...rows].filter(r=>r.querySelector('.dem-cat-chk').classList.contains('dem-chk-on')).length;
+      const total=rows.length;
+      if(on===total){allChk.style.background='var(--brand)';allChk.style.borderColor='var(--brand)';allChk.innerHTML='<div style="width:4px;height:7px;border:2px solid #fff;border-top:none;border-left:none;transform:rotate(40deg);margin-top:-1px"></div>';}
+      else if(on>0){allChk.style.background='var(--brand-tint)';allChk.style.borderColor='var(--brand)';allChk.innerHTML='<div style="width:7px;height:2px;background:var(--brand);border-radius:1px"></div>';}
+      else{allChk.style.background='transparent';allChk.style.borderColor='var(--outline-v)';allChk.innerHTML='';}
+    }
+    function demApplyCat(){
+      const rows=document.querySelectorAll('.dem-cat-row');
+      const on=[...rows].filter(r=>r.querySelector('.dem-cat-chk').classList.contains('dem-chk-on')).length;
+      const total=rows.length;
+      const pill=document.getElementById('dem-cat-pill');
+      const lbl=document.getElementById('dem-cat-lbl');
+      if(on===total){lbl.textContent='All categories';pill.style.background='';pill.style.borderColor='';pill.style.color='';}
+      else if(on===1){lbl.textContent=[...rows].find(r=>r.querySelector('.dem-cat-chk').classList.contains('dem-chk-on')).textContent.trim();pill.style.background='var(--brand-container)';pill.style.borderColor='rgba(23,54,245,.15)';pill.style.color='var(--brand)';}
+      else{lbl.textContent=on+' categories';pill.style.background='var(--brand-container)';pill.style.borderColor='rgba(23,54,245,.15)';pill.style.color='var(--brand)';}
+      document.getElementById('dem-dd-cat').style.display='none';
+    }
+    // init period demo
+    demRenderPicker();
+    </script>
+
+    <div class="ds-group-title">Period → Secondary Picker Behaviour</div>
+    <div style="background:var(--surface-white);border:1px solid var(--outline-subtle);border-radius:12px;overflow:hidden">
+      <div style="display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--outline-subtle)">
+        <div style="padding:12px 16px;background:var(--outline-subtle);font-size:11px;font-weight:700;color:var(--typo-muted);text-transform:uppercase">Period</div>
+        <div style="padding:12px 16px;background:var(--outline-subtle);font-size:11px;font-weight:700;color:var(--typo-muted);text-transform:uppercase">Range picker shows</div>
+      </div>
+      <div style="display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--outline-subtle)">
+        <div style="padding:12px 16px;font-size:13px;font-weight:600;color:var(--typo-navy)">Monthly</div>
+        <div style="padding:12px 16px;font-size:13px;color:var(--on-surface-v)">Year nav ‹ 2026 › + 3×4 month grid. Selected month filled brand. Future months greyed.</div>
+      </div>
+      <div style="display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--outline-subtle)">
+        <div style="padding:12px 16px;font-size:13px;font-weight:600;color:var(--typo-navy)">Quarterly</div>
+        <div style="padding:12px 16px;font-size:13px;color:var(--on-surface-v)">Year nav + 2×2 grid: Q1 (Jan–Mar) / Q2 (Apr–Jun) / Q3 (Jul–Sep) / Q4 (Oct–Dec).</div>
+      </div>
+      <div style="display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--outline-subtle)">
+        <div style="padding:12px 16px;font-size:13px;font-weight:600;color:var(--typo-navy)">Half-Yearly</div>
+        <div style="padding:12px 16px;font-size:13px;color:var(--on-surface-v)">Year nav + 2 tiles: H1 (Jan–Jun) / H2 (Jul–Dec).</div>
+      </div>
+      <div style="display:grid;grid-template-columns:120px 1fr">
+        <div style="padding:12px 16px;font-size:13px;font-weight:600;color:var(--typo-navy)">Yearly</div>
+        <div style="padding:12px 16px;font-size:13px;color:var(--on-surface-v)">Year nav only. No sub-grid. Clicking ‹ or › selects the year directly.</div>
+      </div>
+    </div>
+
+    <div class="ds-group-title">One-liner Summary</div>
+    <div style="background:var(--surface-white);border:1px solid var(--outline-subtle);border-radius:12px;overflow:hidden">
+      <div style="display:grid;grid-template-columns:140px 1fr;border-bottom:1px solid var(--outline-subtle)">
+        <div style="padding:10px 16px;background:var(--outline-subtle);font-size:11px;font-weight:700;color:var(--typo-muted);text-transform:uppercase">Selection</div>
+        <div style="padding:10px 16px;background:var(--outline-subtle);font-size:11px;font-weight:700;color:var(--typo-muted);text-transform:uppercase">Shows</div>
+      </div>
+      <div style="display:grid;grid-template-columns:140px 1fr;border-bottom:1px solid var(--outline-subtle)"><div style="padding:10px 16px;font-size:12px;font-weight:600;color:var(--typo-navy)">Monthly → May</div><div style="padding:10px 16px;font-size:12px;color:var(--on-surface-v)">May 1 – May 31, 2026</div></div>
+      <div style="display:grid;grid-template-columns:140px 1fr;border-bottom:1px solid var(--outline-subtle)"><div style="padding:10px 16px;font-size:12px;font-weight:600;color:var(--typo-navy)">Quarterly → Q2</div><div style="padding:10px 16px;font-size:12px;color:var(--on-surface-v)">Apr 1 – Jun 30, 2026</div></div>
+      <div style="display:grid;grid-template-columns:140px 1fr;border-bottom:1px solid var(--outline-subtle)"><div style="padding:10px 16px;font-size:12px;font-weight:600;color:var(--typo-navy)">Half-Yearly → H1</div><div style="padding:10px 16px;font-size:12px;color:var(--on-surface-v)">Jan 1 – Jun 30, 2026</div></div>
+      <div style="display:grid;grid-template-columns:140px 1fr;border-bottom:1px solid var(--outline-subtle)"><div style="padding:10px 16px;font-size:12px;font-weight:600;color:var(--typo-navy)">Yearly → 2026</div><div style="padding:10px 16px;font-size:12px;color:var(--on-surface-v)">Jan 1 – Dec 31, 2026</div></div>
+      <div style="display:grid;grid-template-columns:140px 1fr"><div style="padding:10px 16px;font-size:12px;font-weight:600;color:var(--typo-navy)">Custom range</div><div style="padding:10px 16px;font-size:12px;color:var(--on-surface-v)">12 Mar 2026 – 5 Jun 2026</div></div>
+    </div>
+  </div>
+
+  <!-- FILTER DRAWER -->
+  <div class="ds-section" id="filter-drawer">
+    <div class="ds-section-title">Filter Drawer</div>
+    <div class="ds-section-sub">Slides in from the right. Handles complex multi-segment filters: Outlets (with grouped hierarchy), Channels, Order types. Apply is always visible in a sticky footer. Reset only resets drawer — not period/range.</div>
+
+    <div class="component-frame" style="min-height:420px;position:relative;overflow:hidden">
+      <div style="font-size:13px;color:var(--on-surface-v);margin-bottom:16px">Click the Filters pill in the demo above, or:</div>
+      <button class="fb-btn-primary" onclick="fbOpenDrawer()" style="margin-bottom:20px">Open filter drawer →</button>
+
+      <!-- behaviours table -->
+      <div style="background:var(--surface-white);border:1px solid var(--outline-subtle);border-radius:12px;overflow:hidden">
+        <div style="display:grid;grid-template-columns:160px 1fr;border-bottom:1px solid var(--outline-subtle)">
+          <div style="padding:10px 16px;background:var(--outline-subtle);font-size:11px;font-weight:700;color:var(--typo-muted);text-transform:uppercase">Interaction</div>
+          <div style="padding:10px 16px;background:var(--outline-subtle);font-size:11px;font-weight:700;color:var(--typo-muted);text-transform:uppercase">Behaviour</div>
+        </div>
+        <div style="display:grid;grid-template-columns:160px 1fr;border-bottom:1px solid var(--outline-subtle)"><div style="padding:10px 16px;font-size:12px;font-weight:600;color:var(--typo-navy)">Open</div><div style="padding:10px 16px;font-size:12px;color:var(--on-surface-v)">Tap Filters pill → drawer slides in from right, overlay dims background</div></div>
+        <div style="display:grid;grid-template-columns:160px 1fr;border-bottom:1px solid var(--outline-subtle)"><div style="padding:10px 16px;font-size:12px;font-weight:600;color:var(--typo-navy)">Close</div><div style="padding:10px 16px;font-size:12px;color:var(--on-surface-v)">× button, Escape key, or tap overlay — closes without applying</div></div>
+        <div style="display:grid;grid-template-columns:160px 1fr;border-bottom:1px solid var(--outline-subtle)"><div style="padding:10px 16px;font-size:12px;font-weight:600;color:var(--typo-navy)">Outlet groups</div><div style="padding:10px 16px;font-size:12px;color:var(--on-surface-v)">Region row toggles all children. Indeterminate [–] when partial. Collapsed by default if >5 outlets.</div></div>
+        <div style="display:grid;grid-template-columns:160px 1fr;border-bottom:1px solid var(--outline-subtle)"><div style="padding:10px 16px;font-size:12px;font-weight:600;color:var(--typo-navy)">Select all</div><div style="padding:10px 16px;font-size:12px;color:var(--on-surface-v)">Each section has Select all at top. Unchecking one item unchecks Select all. Re-checking all re-checks it.</div></div>
+        <div style="display:grid;grid-template-columns:160px 1fr;border-bottom:1px solid var(--outline-subtle)"><div style="padding:10px 16px;font-size:12px;font-weight:600;color:var(--typo-navy)">Apply</div><div style="padding:10px 16px;font-size:12px;color:var(--on-surface-v)">Sticky footer. Closes drawer. Filters pill shows count badge. Clear filters appears in bar.</div></div>
+        <div style="display:grid;grid-template-columns:160px 1fr"><div style="padding:10px 16px;font-size:12px;font-weight:600;color:var(--typo-navy)">Reset</div><div style="padding:10px 16px;font-size:12px;color:var(--on-surface-v)">Resets only drawer sections (outlets, channels, order types). Does NOT reset period/range/custom.</div></div>
+      </div>
+    </div>
+
+    <div class="component-spec">/* Drawer */
+position: fixed  top: 0  right: 0  width: 320px  height: 100vh
+background: var(--surface-white)  border-left: 1px solid var(--outline-subtle)
+z-index: 401  transform: translateX(100%)
+transition: transform .25s ease
+display: flex  flex-direction: column
+
+/* Open */  transform: translateX(0)
+
+/* Overlay */
+position: fixed  inset: 0  background: rgba(17,24,39,.25)
+z-index: 400
+
+/* Header */
+padding: 16px 20px  border-bottom: 1px solid var(--outline-subtle)
+display: flex  align-items: center  justify-content: space-between
+
+/* Body — scrollable */
+flex: 1  overflow-y: auto
+
+/* Section */
+padding: 16px 20px  border-bottom: 1px solid var(--outline-subtle)
+
+/* Section title */
+font: 11px/700  text-transform: uppercase  letter-spacing: .05em
+color: var(--typo-muted)  margin-bottom: 10px
+
+/* Outlet group row */
+display: flex  align-items: center  gap: 8px  padding: 8px 0
+cursor: pointer  font: 13px/500
+
+/* Indentation for children */  padding-left: 24px
+
+/* Indeterminate state */  checkbox shows [–] partial fill
+
+/* Footer — sticky */
+padding: 14px 20px  border-top: 1px solid var(--outline-subtle)
+display: flex  gap: 8px  position: sticky  bottom: 0
+background: var(--surface-white)</div>
+  </div>
+
+</main>
+
+<script>
+function scrollToSection(id) {
+  const target = document.getElementById(id);
+  if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+// Sidebar active state on scroll
+const sections = document.querySelectorAll('.ds-section[id]');
+const navItems = document.querySelectorAll('.doc-nav-item');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if(window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  navItems.forEach(n => {
+    const targetId = n.getAttribute('onclick')?.match(/'([^']+)'/)?.[1];
+    n.classList.toggle('active', targetId === current);
+  });
+}, {passive:true});
+
+// smooth scroll
+// nav handled by scrollToSection()
+
+// ── FILTER BAR ──
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTH_DAYS = [31,28,31,30,31,30,31,31,30,31,30,31];
+const NOW = new Date();
+let fbState = {period:'Monthly', year:2026, month:4, quarter:1, half:0};
+let fbOpenDd = null;
+
+function fbToggle(id) {
+  if(fbOpenDd === id) { fbCloseAll(); return; }
+  fbCloseAll();
+  fbOpenDd = id;
+  if(id === 'period') {
+    const dd = document.getElementById('fb-dd-period');
+    dd.classList.add('open');
+    fbRenderRangePicker('fb-range-picker-inline');
+  } else if(id === 'range') {
+    const dd = document.getElementById('fb-dd-range');
+    dd.classList.add('open');
+    fbRenderRangePicker('fb-range-picker');
+  } else if(id === 'custom') {
+    document.getElementById('fb-dd-custom').classList.add('open');
+  } else if(id === 'cat') {
+    document.getElementById('fb-dd-cat').classList.add('open');
+  }
+}
+
+function fbCloseAll() {
+  document.querySelectorAll('.fb-dropdown').forEach(d => d.classList.remove('open'));
+  fbOpenDd = null;
+}
+
+function fbCloseDd(id) {
+  const el = document.getElementById('fb-dd-' + id);
+  if(el) el.classList.remove('open');
+  if(fbOpenDd === id) fbOpenDd = null;
+}
+
+document.addEventListener('click', e => {
+  if(
+    !e.target.closest('.fb-dd-wrap') &&
+    !e.target.closest('.fb-pill-group') &&
+    !e.target.closest('.fb-pill-wrap') &&
+    !e.target.closest('.fb-dropdown') &&
+    !e.target.closest('#fb-filters-pill')
+  ) fbCloseAll();
+});
+
+function fbSetPeriod(p, el, event) {
+  if(event) event.stopPropagation();
+  fbState.period = p;
+  // sync all radio rows in both panels
+  document.querySelectorAll('.fb-dd-radio').forEach(r => r.classList.remove('fb-dd-radio-active'));
+  // activate matching rows in both panels by text content
+  document.querySelectorAll('.fb-dd-radio').forEach(r => {
+    if(r.textContent.trim() === p) r.classList.add('fb-dd-radio-active');
+  });
+  // sync radio dots
+  document.querySelectorAll('.fb-dd-radio').forEach(r => {
+    const dot = r.querySelector('.fb-radio');
+    if(dot) dot.classList.toggle('on', r.classList.contains('fb-dd-radio-active'));
+  });
+  document.getElementById('fb-period-label').textContent = p;
+  document.getElementById('fb-period-pill').classList.add('active');
+  document.getElementById('fb-period-pill').classList.add('active');
+  document.getElementById('fb-range-pill').classList.add('active');
+  // re-render range picker in both panels
+  fbRenderRangePicker();
+  fbUpdateRangeLabel();
+  fbUpdateSummary();
+  fbClearCustom();
+  document.getElementById('fb-clear-btn').style.display = 'flex';
+}
+
+function fbRenderRangePicker(containerId) {
+  const targets = containerId
+    ? [document.getElementById(containerId)]
+    : ['fb-range-picker','fb-range-picker-inline'].map(id=>document.getElementById(id)).filter(Boolean);
+  targets.forEach(c => {
+  if(!c) return;
+  const p = fbState.period;
+  const y = fbState.year;
+  if(p === 'Monthly') {
+    c.innerHTML = `
+      <div class="fb-year-nav">
+        <button class="fb-year-btn" onclick="fbChangeYear(-1,event)"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 4l-4 4 4 4"/></svg></button>
+        <span class="fb-year-lbl">${y}</span>
+        <button class="fb-year-btn" onclick="fbChangeYear(1,event)"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4l4 4-4 4"/></svg></button>
+      </div>
+      <div class="fb-month-grid">${MONTHS.map((m,i) => {
+        const future = y > NOW.getFullYear() || (y === NOW.getFullYear() && i > NOW.getMonth());
+        return `<div class="fb-cell${i===fbState.month?' sel':''}${future?' disabled':''}" onclick=\"fbPickMonth(${i},event)\">${m}</div>`;
+      }).join('')}</div>`;
+  } else if(p === 'Quarterly') {
+    const qNames = [['Q1','Jan – Mar'],['Q2','Apr – Jun'],['Q3','Jul – Sep'],['Q4','Oct – Dec']];
+    c.innerHTML = `
+      <div class="fb-year-nav">
+        <button class="fb-year-btn" onclick="fbChangeYear(-1,event)"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 4l-4 4 4 4"/></svg></button>
+        <span class="fb-year-lbl">${y}</span>
+        <button class="fb-year-btn" onclick="fbChangeYear(1,event)"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4l4 4-4 4"/></svg></button>
+      </div>
+      <div class="fb-q-grid">${qNames.map((q,i) => `
+        <div class="fb-q-cell${i===fbState.quarter?' sel':''}" onclick=\"fbPickQuarter(${i},event)\">
+          <div class="fb-q-title">${q[0]}</div>
+          <div class="fb-q-sub">${q[1]}</div>
+        </div>`).join('')}</div>`;
+  } else if(p === 'Half-Yearly') {
+    const hNames = [['H1','Jan – Jun'],['H2','Jul – Dec']];
+    c.innerHTML = `
+      <div class="fb-year-nav">
+        <button class="fb-year-btn" onclick="fbChangeYear(-1,event)"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 4l-4 4 4 4"/></svg></button>
+        <span class="fb-year-lbl">${y}</span>
+        <button class="fb-year-btn" onclick="fbChangeYear(1,event)"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4l4 4-4 4"/></svg></button>
+      </div>
+      <div class="fb-h-grid">${hNames.map((h,i) => `
+        <div class="fb-q-cell${i===fbState.half?' sel':''}" onclick=\"fbPickHalf(${i},event)\">
+          <div class="fb-q-title">${h[0]}</div>
+          <div class="fb-q-sub">${h[1]}</div>
+        </div>`).join('')}</div>`;
+  } else if(p === 'Yearly') {
+    c.innerHTML = `
+      <div class="fb-yr-nav">
+        <button class="fb-year-btn" onclick="fbChangeYear(-1,event)"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 4l-4 4 4 4"/></svg></button>
+        <span class="fb-yr-val">${y}</span>
+        <button class="fb-year-btn" onclick="fbChangeYear(1,event)"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4l4 4-4 4"/></svg></button>
+      </div>
+      <div style="padding:0 14px 12px;font-size:11px;color:var(--typo-muted);text-align:center">Click ‹ or › to select year</div>`;
+  }
+  }); // end targets.forEach
+}
+
+function fbChangeYear(d, event) {
+  if(event) event.stopPropagation();
+  fbState.year += d;
+  fbRenderRangePicker();
+  if(fbState.period === 'Yearly') {
+    fbUpdateRangeLabel();
+    fbUpdateSummary();
+  }
+}
+function fbPickMonth(i, event) { if(event) event.stopPropagation(); fbState.month=i; fbCloseDd('range'); fbCloseDd('period'); fbUpdateRangeLabel(); fbUpdateSummary(); fbClearCustom(); document.getElementById('fb-period-pill').classList.add('active');
+  document.getElementById('fb-range-pill').classList.add('active'); document.getElementById('fb-clear-btn').style.display='flex'; }
+function fbPickQuarter(i, event) { if(event) event.stopPropagation(); fbState.quarter=i; fbCloseDd('range'); fbCloseDd('period'); fbUpdateRangeLabel(); fbUpdateSummary(); fbClearCustom(); document.getElementById('fb-period-pill').classList.add('active');
+  document.getElementById('fb-range-pill').classList.add('active'); document.getElementById('fb-clear-btn').style.display='flex'; }
+function fbPickHalf(i, event) { if(event) event.stopPropagation(); fbState.half=i; fbCloseDd('range'); fbCloseDd('period'); fbUpdateRangeLabel(); fbUpdateSummary(); fbClearCustom(); document.getElementById('fb-period-pill').classList.add('active');
+  document.getElementById('fb-range-pill').classList.add('active'); document.getElementById('fb-clear-btn').style.display='flex'; }
+
+function fbUpdateRangeLabel() {
+  const p=fbState.period, y=fbState.year;
+  let lbl='';
+  if(p==='Monthly') lbl=`${MONTHS[fbState.month]} ${y}`;
+  else if(p==='Quarterly') lbl=`Q${fbState.quarter+1} ${y}`;
+  else if(p==='Half-Yearly') lbl=`H${fbState.half+1} ${y}`;
+  else if(p==='Yearly') lbl=`${y}`;
+  document.getElementById('fb-range-label').textContent = lbl;
+}
+
+function fbUpdateSummary() {
+  const p=fbState.period, y=fbState.year;
+  const leap = y%4===0&&(y%100!==0||y%400===0);
+  const days = [...MONTH_DAYS]; if(leap) days[1]=29;
+  let txt='';
+  if(p==='Monthly') txt=`${MONTHS[fbState.month]} 1 – ${MONTHS[fbState.month]} ${days[fbState.month]}, ${y}`;
+  else if(p==='Quarterly') { const s=fbState.quarter*3; txt=`${MONTHS[s]} 1 – ${MONTHS[s+2]} ${days[s+2]}, ${y}`; }
+  else if(p==='Half-Yearly') { const s=fbState.half*6; txt=`${MONTHS[s]} 1 – ${MONTHS[s+5]} ${days[s+5]}, ${y}`; }
+  else if(p==='Yearly') txt=`Jan 1 – Dec 31, ${y}`;
+  const el=document.getElementById('fb-summary-text'); if(el) el.textContent=txt;
+  document.getElementById('fb-summary').style.display='flex';
+}
+
+// fbApplyCustom and fbClearCustom defined below with mutual override logic
+
+// category multi-select with trinary All categories
+function fbCatToggle(el) {
+  el.classList.toggle('fb-dd-row-active');
+  const chk = el.querySelector('.fb-check');
+  chk.classList.toggle('on', el.classList.contains('fb-dd-row-active'));
+  fbSyncCatSelectAll();
+}
+function fbSyncCatSelectAll() {
+  const rows = Array.from(document.querySelectorAll('#fb-dd-cat .fb-dd-row[onclick*="fbCatToggle"]'));
+  const onCount = rows.filter(r => r.classList.contains('fb-dd-row-active')).length;
+  const total = rows.length;
+  const saRow = document.querySelector('#fb-dd-cat .fb-dd-row[onclick*="fbCatSelect"]');
+  const saChk = saRow?.querySelector('.fb-check');
+  if(!saChk) return;
+  saChk.classList.remove('on','partial');
+  saRow.classList.remove('fb-dd-row-active');
+  if(onCount === total) { saChk.classList.add('on'); saRow.classList.add('fb-dd-row-active'); }
+  else if(onCount > 0) { saChk.classList.add('partial'); }
+}
+function fbCatSelect(el, label, allMode) {
+  const rows = document.querySelectorAll('#fb-dd-cat .fb-dd-row[onclick*="fbCatToggle"]');
+  const saChk = el.querySelector('.fb-check');
+  const allOn = saChk.classList.contains('on');
+  // trinary: if all on → turn all off; else turn all on
+  const newState = !allOn;
+  rows.forEach(r => {
+    r.classList.toggle('fb-dd-row-active', newState);
+    r.querySelector('.fb-check').classList.toggle('on', newState);
+  });
+  saChk.classList.remove('on','partial');
+  el.classList.toggle('fb-dd-row-active', newState);
+  if(newState) saChk.classList.add('on');
+}
+function fbApplyCat() {
+  const rows=Array.from(document.querySelectorAll('#fb-dd-cat .fb-dd-row:not([onclick*="fbCatSelect"])'));
+  const checked=rows.filter(r=>r.classList.contains('fb-dd-row-active')).map(r=>r.textContent.trim());
+  const all=rows.length;
+  const pill=document.getElementById('fb-cat-pill');
+  const lbl=document.getElementById('fb-cat-label');
+  if(checked.length===all){lbl.textContent='All categories';pill.classList.remove('active');}
+  else if(checked.length===1){lbl.textContent=checked[0];pill.classList.add('active');}
+  else{lbl.textContent=checked.length+' categories';pill.classList.add('active');}
+  fbCloseDd('cat');
+  document.getElementById('fb-clear-btn').style.display='flex';
+}
+
+function fbClearAll() {
+  fbState={period:'Monthly',year:2026,month:4,quarter:1,half:0};
+  document.getElementById('fb-period-label').textContent='Monthly';
+  document.getElementById('fb-range-label').textContent='May 2026';
+  document.getElementById('fb-period-pill').classList.remove('active');
+  document.getElementById('fb-range-pill').classList.remove('active');
+  fbClearCustom();
+  document.getElementById('fb-cat-label').textContent='All categories';
+  document.getElementById('fb-cat-pill').classList.remove('active');
+  document.querySelectorAll('#fb-dd-cat .fb-dd-row').forEach(r=>{r.classList.add('fb-dd-row-active');r.querySelector('.fb-check')?.classList.add('on');});
+  document.getElementById('fb-summary').style.display='none';
+  document.getElementById('fb-clear-btn').style.display='none';
+  document.getElementById('fb-filters-badge').style.display='none';
+  document.getElementById('fb-filters-pill').classList.remove('active');
+}
+
+// ── FILTER DRAWER ──
+function fbOpenDrawer() {
+  document.getElementById('fd-overlay').classList.add('open');
+  document.getElementById('fd-drawer').classList.add('open');
+  fbCloseAll();
+}
+function fdClose() {
+  document.getElementById('fd-overlay').classList.remove('open');
+  document.getElementById('fd-drawer').classList.remove('open');
+}
+function fdToggleGroup(groupId, btn) {
+  const ch=document.getElementById(groupId);
+  ch.classList.toggle('open');
+  btn.classList.toggle('open');
+}
+function fdToggle(el) {
+  const chk = el.querySelector('.fd-chk');
+  chk.classList.toggle('on');
+  chk.classList.remove('partial');
+  // propagate up: group row + section select-all
+  fdSyncGroupState(el.closest('.fd-children'));
+  fdSyncSelectAll(el.closest('.fd-section'));
+}
+
+function fdToggleGroup2(el) {
+  // clicking a group row toggles all its children
+  const groupId = el.dataset.group;
+  if(!groupId) return;
+  const children = document.getElementById(groupId);
+  const childChks = children.querySelectorAll('.fd-chk');
+  const groupChk = el.querySelector('.fd-chk');
+  // if all on or partial → turn all off; if all off → turn all on
+  const allOn = [...childChks].every(c => c.classList.contains('on'));
+  const newState = !allOn;
+  childChks.forEach(c => {
+    c.classList.toggle('on', newState);
+    c.classList.remove('partial');
+  });
+  groupChk.classList.toggle('on', newState);
+  groupChk.classList.remove('partial');
+  fdSyncSelectAll(el.closest('.fd-section'));
+}
+
+function fdSyncGroupState(childrenEl) {
+  // given a .fd-children div, update its parent group-row checkbox
+  if(!childrenEl) return;
+  const groupRow = childrenEl.previousElementSibling;
+  if(!groupRow || !groupRow.classList.contains('group-row')) return;
+  const groupChk = groupRow.querySelector('.fd-chk');
+  const childChks = childrenEl.querySelectorAll('.fd-chk');
+  const onCount = [...childChks].filter(c => c.classList.contains('on')).length;
+  const total = childChks.length;
+  groupChk.classList.remove('on', 'partial');
+  if(onCount === total) groupChk.classList.add('on');
+  else if(onCount > 0) groupChk.classList.add('partial');
+  // else: unchecked
+}
+
+function fdSyncSelectAll(section) {
+  // sync the section-level "select all" row to trinary state
+  if(!section) return;
+  const saChk = section.querySelector('.select-all .fd-chk');
+  if(!saChk) return;
+  // get all non-select-all, non-group-row leaf checkboxes
+  const leafChks = section.querySelectorAll('.fd-row:not(.select-all):not(.group-row) .fd-chk');
+  const onCount = [...leafChks].filter(c => c.classList.contains('on')).length;
+  const total = leafChks.length;
+  saChk.classList.remove('on', 'partial');
+  if(onCount === total) saChk.classList.add('on');
+  else if(onCount > 0) saChk.classList.add('partial');
+  // else: unchecked
+}
+
+function fdToggleSelectAll(section) {
+  const saChk = section.querySelector('.select-all .fd-chk');
+  const leafChks = section.querySelectorAll('.fd-row:not(.select-all):not(.group-row) .fd-chk');
+  const groupChks = section.querySelectorAll('.fd-row.group-row .fd-chk');
+  const allOn = [...leafChks].every(c => c.classList.contains('on'));
+  const newState = !allOn;
+  // toggle all leaves
+  leafChks.forEach(c => { c.classList.toggle('on', newState); c.classList.remove('partial'); });
+  // sync group rows
+  groupChks.forEach(c => { c.classList.toggle('on', newState); c.classList.remove('partial'); });
+  // update select-all itself
+  saChk.classList.remove('on', 'partial');
+  if(newState) saChk.classList.add('on');
+}
+
+function fdUpdateGroupState(el) {
+  fdSyncGroupState(el.closest('.fd-children'));
+  fdSyncSelectAll(el.closest('.fd-section'));
+}
+
+function fdApply() {
+  const total = document.querySelectorAll('#fd-drawer .fd-row:not(.select-all):not(.group-row) .fd-chk').length;
+  const on = document.querySelectorAll('#fd-drawer .fd-row:not(.select-all):not(.group-row) .fd-chk.on').length;
+  const off = total - on;
+  const badge = document.getElementById('fb-filters-badge');
+  const pill = document.getElementById('fb-filters-pill');
+  if(off > 0) { badge.style.display='inline'; badge.textContent=off; pill.classList.add('active'); }
+  else { badge.style.display='none'; pill.classList.remove('active'); }
+  document.getElementById('fb-clear-btn').style.display = 'flex';
+  fdClose();
+}
+
+function fdReset() {
+  // reset all leaves
+  document.querySelectorAll('#fd-drawer .fd-chk').forEach(c => {
+    c.classList.add('on');
+    c.classList.remove('partial');
+  });
+}
+
+// ── MUTUAL OVERRIDE: custom range ↔ period/range ──
+// When custom range applied: period+range pills go neutral (greyed out label, no active)
+// When period/range picked: custom range resets
+// The pills remain interactive — never disabled — just lose active styling
+
+function fbApplyCustom() {
+  const from = document.getElementById('fb-from').value;
+  const to = document.getElementById('fb-to').value;
+  if(!from || !to) return;
+  const fmt = d => { const[y,m,dy]=d.split('-'); return `${+dy} ${MONTHS[+m-1]} ${y}`; };
+  const lbl = `${fmt(from)} – ${fmt(to)}`;
+  // activate custom pill
+  document.getElementById('fb-custom-label').textContent = lbl;
+  document.getElementById('fb-custom-pill').classList.add('active');
+  // period+range lose active state — custom is now the active date context
+  document.getElementById('fb-period-pill').classList.remove('active');
+  document.getElementById('fb-range-pill').classList.remove('active');
+  // update summary
+  document.getElementById('fb-summary-text').textContent = lbl;
+  document.getElementById('fb-summary').style.display = 'flex';
+  document.getElementById('fb-clear-btn').style.display = 'flex';
+  fbCloseDd('custom');
+}
+
+function fbClearCustom() {
+  // called when period/range is picked — resets custom pill only
+  document.getElementById('fb-custom-label').textContent = 'Select custom range';
+  document.getElementById('fb-custom-pill').classList.remove('active');
+  // no opacity changes — period+range restore their own active state via the caller
+}
+
+document.addEventListener('keydown', e => { if(e.key === 'Escape') fdClose(); });
+
+// init
+fbUpdateSummary();
+// pre-render range picker content so it's ready when dropdown opens
+window.addEventListener('DOMContentLoaded', () => {
+  fbRenderRangePicker('fb-range-picker-inline');
+  fbRenderRangePicker('fb-range-picker');
+});
+</script>
+<!-- FILTER DRAWER -->
+<div class="fd-overlay" id="fd-overlay" onclick="fdClose()"></div>
+<div class="fd-drawer" id="fd-drawer">
+  <div class="fd-header">
+    <span class="fd-title">Filters</span>
+    <button class="fd-close" onclick="fdClose()">
+      <span class="material-symbols-outlined" style="font-size:16px">close</span>
+    </button>
+  </div>
+  <div class="fd-body">
+
+    <!-- OUTLETS -->
+    <div class="fd-section">
+      <div class="fd-section-title">Outlets</div>
+      <div class="fd-row select-all" onclick="fdToggleSelectAll(this.closest('.fd-section'))">
+        <div class="fd-chk on"></div>All outlets
+      </div>
+      <!-- Group: Central Region -->
+      <div class="fd-row group-row" data-group="fd-central" onclick="fdToggleGroup2(this)">
+        <div class="fd-chk on"></div>
+        <span style="flex:1">Central Region</span>
+        <span class="fd-group-toggle material-symbols-outlined open" onclick="event.stopPropagation();fdToggleGroup('fd-central',this)">expand_more</span>
+      </div>
+      <div class="fd-children open" id="fd-central">
+        <div class="fd-row child" onclick="fdToggle(this)"><div class="fd-chk on"></div>KLCC</div>
+        <div class="fd-row child" onclick="fdToggle(this)"><div class="fd-chk on"></div>Pavilion KL</div>
+        <div class="fd-row child" onclick="fdToggle(this)"><div class="fd-chk"></div>Bangsar</div>
+      </div>
+      <!-- Group: Northern -->
+      <div class="fd-row group-row" data-group="fd-north" onclick="fdToggleGroup2(this)">
+        <div class="fd-chk on"></div>
+        <span style="flex:1">Northern Region</span>
+        <span class="fd-group-toggle material-symbols-outlined" onclick="event.stopPropagation();fdToggleGroup('fd-north',this)">expand_more</span>
+      </div>
+      <div class="fd-children" id="fd-north">
+        <div class="fd-row child" onclick="fdToggle(this)"><div class="fd-chk on"></div>Penang Georgetown</div>
+        <div class="fd-row child" onclick="fdToggle(this)"><div class="fd-chk on"></div>Ipoh</div>
+      </div>
+    </div>
+
+    <!-- CHANNELS -->
+    <div class="fd-section">
+      <div class="fd-section-title">Channels</div>
+      <div class="fd-row select-all" onclick="fdToggleSelectAll(this.closest('.fd-section'))">
+        <div class="fd-chk on"></div>All channels
+      </div>
+      <div class="fd-row" onclick="fdToggle(this)"><div class="fd-chk on"></div>POS</div>
+      <div class="fd-row" onclick="fdToggle(this)"><div class="fd-chk on"></div>GrabFood</div>
+      <div class="fd-row" onclick="fdToggle(this)"><div class="fd-chk on"></div>Mini Program</div>
+      <div class="fd-row" onclick="fdToggle(this)"><div class="fd-chk on"></div>Other</div>
+    </div>
+
+    <!-- ORDER TYPES -->
+    <div class="fd-section">
+      <div class="fd-section-title">Order types</div>
+      <div class="fd-row select-all" onclick="fdToggleSelectAll(this.closest('.fd-section'))">
+        <div class="fd-chk on"></div>All order types
+      </div>
+      <div class="fd-row" onclick="fdToggle(this)"><div class="fd-chk on"></div>Dine-in</div>
+      <div class="fd-row" onclick="fdToggle(this)"><div class="fd-chk on"></div>Takeaway</div>
+      <div class="fd-row" onclick="fdToggle(this)"><div class="fd-chk on"></div>Pickup</div>
+      <div class="fd-row" onclick="fdToggle(this)"><div class="fd-chk on"></div>Delivery</div>
+    </div>
+
+  </div>
+  <div class="fd-footer">
+    <button class="fd-reset-btn" onclick="fdReset()">Reset</button>
+    <button class="fd-apply-btn" onclick="fdApply()">Apply filters</button>
+  </div>
+</div>
+
+</body>
+</html>
